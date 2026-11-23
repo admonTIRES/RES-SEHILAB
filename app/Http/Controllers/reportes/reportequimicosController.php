@@ -1135,7 +1135,7 @@ class reportequimicosController extends Controller
                                                     <div class="switch" style="float: left;">
                                                         <label>
                                                             <input type="hidden" class="checkbox_parametro" id="parametro_' . $value->id . '" name="parametro[]" value="' . $value->id . '">
-                                                            <input type="checkbox" class="checkbox_parametro" value="' . $value->id . '" checked disabled>
+                                                            <input type="checkbox" class="checkbox_parametro" value="' . $value->id . '" checked >
                                                             <span class="lever switch-col-light-blue"></span>
                                                         </label>
                                                     </div>
