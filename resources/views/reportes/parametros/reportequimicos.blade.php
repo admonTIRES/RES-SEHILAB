@@ -1910,7 +1910,7 @@
 						<div class="col-3">
 							<div class="form-group">
 								<label>Punto de evaluación</label>
-								<input type="number" min="1" class="form-control" id="reportequimicosevaluacion_punto" name="reportequimicosevaluacion_punto" required>
+								<input type="text" class="form-control" id="reportequimicosevaluacion_punto" name="reportequimicosevaluacion_punto" required>
 							</div>
 						</div>
 						<div class="col-4">

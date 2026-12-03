@@ -1692,7 +1692,7 @@
 						<div class="col-2">
 							<div class="form-group">
 								<label>Punto de medición</label>
-								<input type="number" min="1" maxlength="6" class="form-control" id="reportevibracionevaluacion_punto" name="reportevibracionevaluacion_punto" required>
+								<input type="text" min="1" maxlength="6" class="form-control" id="reportevibracionevaluacion_punto" name="reportevibracionevaluacion_punto" required>
 							</div>
 						</div>
 						<div class="col-6">
