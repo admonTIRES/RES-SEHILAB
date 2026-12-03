@@ -3377,6 +3377,1510 @@ class reporteiluminacionController extends Controller
      * @param  int $areas_poe
      * @return \Illuminate\Http\Response
      */
+    // public function reporteiluminaciondashboard($proyecto_id, $reporteiluminacion_id, $areas_poe)
+    // {
+    //     try {
+    //         $areas_cumplimiento = '';
+    //         $categorias_criticas = '';
+    //         $iluminacion_datos = NULL;
+    //         $reflexion_datos = NULL;
+
+
+    //         if (($areas_poe + 0) == 1) {
+    //             $areas = DB::select('SELECT
+    //                                     reporteiluminacionarea_nombre,
+                                        
+    //                                      -- COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL)) AS total_iluminacion,
+    //                                      -- COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) AS total_iluminacion_dentronorma,
+    //                                      -- COUNT(IF(lux_resultado = "Fuera de norma", lux_resultado, NULL)) AS total_iluminacion_fueranorma,
+    //                                      -- CONCAT(IFNULL((
+    //                                      --     ROUND((ROUND(COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) / COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL)), 3) * 100), 1)
+    //                                      -- ), 0), " %") AS iluminacion_porcentaje_cumplimiento,
+                                         
+    //                                      -- COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL)) AS total_reflexion,
+    //                                      -- COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL)) AS total_reflexion_dentronorma,
+    //                                      -- COUNT(IF(fr_resultado = "Fuera de norma", fr_resultado, NULL)) AS total_reflexion_fueranorma,
+    //                                      -- CONCAT(IFNULL((
+    //                                      --     ROUND((ROUND(COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL)) / COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL)), 3) * 100), 1)
+    //                                      -- ), 0), " %") AS reflexion_porcentaje_cumplimiento,
+                                        
+    //                                     (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))) AS total,
+    //                                     (COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) AS total_dentronorma,
+    //                                     (COUNT(IF(lux_resultado = "Fuera de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Fuera de norma", fr_resultado, NULL))) AS total_fueranorma,
+    //                                     IFNULL((
+    //                                         ROUND((ROUND((COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) / (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))), 3) * 100), 1)
+    //                                     ), 0) AS porcentaje_cumplimiento,
+    //                                     (
+    //                                         CASE
+    //                                             WHEN IFNULL((ROUND((ROUND((COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) / (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))), 3) * 100), 1)), 0) >= 90 THEN "#8ee66b"
+    //                                             WHEN IFNULL((ROUND((ROUND((COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) / (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))), 3) * 100), 1)), 0) >= 50 THEN "#ffb22b"
+    //                                             ELSE "#fc4b6c"
+    //                                         END
+    //                                     ) AS color
+    //                                 FROM
+    //                                     (
+    //                                         SELECT
+    //                                             id,
+    //                                             proyecto_id,
+    //                                             reporteiluminacionarea_instalacion,
+    //                                             reporteiluminacionpuntos_area_id,
+    //                                             reporteiluminacionarea_nombre,
+    //                                             reporteiluminacionpuntos_categoria_id,
+    //                                             reporteiluminacioncategoria_nombre,
+    //                                             reporteiluminacionpuntos_nombre,
+    //                                             reporteiluminacionpuntos_ficha,
+    //                                             reporteiluminacionpuntos_nopunto,
+    //                                             reporteiluminacionpuntos_concepto,
+    //                                             reporteiluminacionpuntos_nopoe,
+    //                                             reporteiluminacionpuntos_fechaeval,
+    //                                             reporteiluminacionpuntos_horario1,
+    //                                             reporteiluminacionpuntos_horario2,
+    //                                             reporteiluminacionpuntos_horario3,
+    //                                             --  reporteiluminacionpuntos_luxmed1mayor,
+    //                                             --  reporteiluminacionpuntos_luxmed2mayor,
+    //                                             --  reporteiluminacionpuntos_luxmed3mayor,
+    //                                             IF(lux = 1, reporteiluminacionpuntos_lux, "N/A") AS lux,        
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed1mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed1), reporteiluminacionpuntos_luxmed1)), "N/A") AS luxmed1,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed2mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed2), reporteiluminacionpuntos_luxmed2)), "N/A") AS luxmed2,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed3mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed3), reporteiluminacionpuntos_luxmed3)), "N/A") AS luxmed3,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 < 0 OR (reporteiluminacionpuntos_luxmed1 > 0 AND reporteiluminacionpuntos_luxmed1 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed1_color,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 < 0 OR (reporteiluminacionpuntos_luxmed2 > 0 AND reporteiluminacionpuntos_luxmed2 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed2_color,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 < 0 OR (reporteiluminacionpuntos_luxmed3 > 0 AND reporteiluminacionpuntos_luxmed3 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed3_color,
+    //                                             IF(lux = 1, IF(total_lux = 3, "Dentro de norma", "Fuera de norma"), "N/A") AS lux_resultado,
+    //                                             IF(lux = 1, IF(total_lux = 3, "#27AE60", "#C0392B"), "#7F8C8D") AS lux_resultado_color,
+                                                
+    //                                             IF(frp = 1, reporteiluminacionpuntos_frp, "N/A") AS frp,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 = 0, "N/A", reporteiluminacionpuntos_frpmed1), "N/A") AS frpmed1,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 = 0, "N/A", reporteiluminacionpuntos_frpmed2), "N/A") AS frpmed2,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 = 0, "N/A", reporteiluminacionpuntos_frpmed3), "N/A") AS frpmed3,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 < 0 OR (reporteiluminacionpuntos_frpmed1 > 0 AND reporteiluminacionpuntos_frpmed1 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed1_color,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 < 0 OR (reporteiluminacionpuntos_frpmed2 > 0 AND reporteiluminacionpuntos_frpmed2 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed2_color,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 < 0 OR (reporteiluminacionpuntos_frpmed3 > 0 AND reporteiluminacionpuntos_frpmed3 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed3_color,
+    //                                             IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "N/A", IF(total_frp = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frp_resultado, 
+    //                                             IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "#7F8C8D", IF(total_frp = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frp_resultado_color, 
+                                                
+    //                                             IF(frpt = 1, reporteiluminacionpuntos_frpt, "N/A") AS frpt,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 = 0, "N/A", reporteiluminacionpuntos_frptmed1), "N/A") AS frptmed1,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 = 0, "N/A", reporteiluminacionpuntos_frptmed2), "N/A") AS frptmed2,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 = 0, "N/A", reporteiluminacionpuntos_frptmed3), "N/A") AS frptmed3,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 < 0 OR (reporteiluminacionpuntos_frptmed1 > 0 AND reporteiluminacionpuntos_frptmed1 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed1_color,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 < 0 OR (reporteiluminacionpuntos_frptmed2 > 0 AND reporteiluminacionpuntos_frptmed2 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed2_color,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 < 0 OR (reporteiluminacionpuntos_frptmed3 > 0 AND reporteiluminacionpuntos_frptmed3 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed3_color,
+    //                                             IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "N/A", IF(total_frpt = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frpt_resultado, 
+    //                                             IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "#7F8C8D", IF(total_frpt = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frpt_resultado_color,
+
+    //                                             (
+    //                                                 CASE
+    //                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "N/A"
+    //                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "Dentro de norma", "Fuera de norma")
+    //                                                 END
+    //                                             ) AS fr_resultado,
+    //                                             (
+    //                                                 CASE
+    //                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "#7F8C8D"
+    //                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "#27AE60", "#C0392B")
+    //                                                 END
+    //                                             ) AS fr_resultado_color
+    //                                         FROM
+    //                                             (
+    //                                                 SELECT
+    //                                                     reporteiluminacionpuntos.id,
+    //                                                     reporteiluminacionpuntos.proyecto_id,
+    //                                                     reportearea.reportearea_instalacion AS reporteiluminacionarea_instalacion,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_area_id,
+    //                                                     reportearea.reportearea_nombre AS reporteiluminacionarea_nombre,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id,
+    //                                                     reportecategoria.reportecategoria_nombre AS reporteiluminacioncategoria_nombre,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nombre,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_ficha,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_concepto,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopoe,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_fechaeval,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario3,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_lux,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3,
+    //                                                     (
+    //                                                         CASE
+    //                                                             WHEN reporteiluminacionpuntos_lux < 0 THEN 0
+    //                                                             WHEN reporteiluminacionpuntos_lux = 0 THEN 0
+    //                                                             ELSE 1
+    //                                                         END
+    //                                                     ) AS lux,
+    //                                                     (
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed1 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed1 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed1 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed2 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed2 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed2 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed3 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed3 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed3 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                     ) AS total_lux,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1mayor,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2mayor,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3mayor,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frp,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed3,
+    //                                                     (
+    //                                                         CASE
+    //                                                             WHEN reporteiluminacionpuntos_frp < 0 THEN 0
+    //                                                             WHEN reporteiluminacionpuntos_frp = 0 THEN 0
+    //                                                             ELSE 1
+    //                                                         END
+    //                                                     ) AS frp,
+    //                                                     (
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed1 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed1 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed1 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed2 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed2 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed2 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed3 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed3 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed3 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                     ) AS total_frp,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpt,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed3, 
+    //                                                     (
+    //                                                         CASE
+    //                                                             WHEN reporteiluminacionpuntos_frpt < 0 THEN 0
+    //                                                             WHEN reporteiluminacionpuntos_frpt = 0 THEN 0
+    //                                                             ELSE 1
+    //                                                         END
+    //                                                     ) AS frpt,
+    //                                                     (
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed1 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed1 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed1 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed2 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed2 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed2 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed3 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed3 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed3 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                     )  AS total_frpt
+    //                                                 FROM
+    //                                                     reporteiluminacionpuntos
+    //                                                     LEFT JOIN reportearea ON reporteiluminacionpuntos.reporteiluminacionpuntos_area_id = reportearea.id
+    //                                                     LEFT JOIN reportecategoria ON reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id = reportecategoria.id
+    //                                                 WHERE
+    //                                                     reporteiluminacionpuntos.proyecto_id = ' . $proyecto_id . '
+    //                                                     AND reporteiluminacionpuntos.registro_id = ' . $reporteiluminacion_id . '
+    //                                                 ORDER BY
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto ASC
+    //                                             ) AS TABLA
+    //                                     ) AS RESULTADO
+    //                                 GROUP BY
+    //                                     reporteiluminacionarea_nombre');
+
+
+    //             if (count($areas) > 11) {
+    //                 $col = 'col-4';
+    //             } else if (count($areas) > 6) {
+    //                 $col = 'col-6';
+    //             } else {
+    //                 $col = 'col-12';
+    //             }
+
+
+    //             foreach ($areas as $key => $value) {
+    //                 $areas_cumplimiento .= '<div class="' . $col . '" style="display: inline-block; text-align: left;">
+    //                                             <h6 class="m-t-30" style="margin: 0px; font-size:0.6vw;">' . $value->reporteiluminacionarea_nombre . ' <span class="pull-right">' . $value->porcentaje_cumplimiento . '%</span></h6>
+    //                                             <div class="progress" style="margin-bottom: 8px;">
+    //                                                 <div class="progress-bar" role="progressbar" style="width: ' . $value->porcentaje_cumplimiento . '%; height: 10px; background: #8ee66b;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+    //                                             </div>
+    //                                         </div>';
+    //             }
+
+
+    //             //-------------------------------------
+
+
+    //             $categorias = collect(DB::select('SELECT
+    //                                                     proyecto_id,
+    //                                                     reporteiluminacioncategoria_nombre
+    //                                                     -- lux_resultado,
+    //                                                     -- fr_resultado
+    //                                                 FROM
+    //                                                     (
+    //                                                         SELECT
+    //                                                             id,
+    //                                                             proyecto_id,
+    //                                                             reporteiluminacionarea_instalacion,
+    //                                                             -- reporteiluminacionpuntos_area_id,
+    //                                                             reporteiluminacionarea_nombre,
+    //                                                             -- reporteiluminacionpuntos_categoria_id,
+    //                                                             reporteiluminacioncategoria_nombre,
+    //                                                             -- reporteiluminacionpuntos_nombre,
+    //                                                             -- reporteiluminacionpuntos_ficha,
+    //                                                             -- reporteiluminacionpuntos_nopunto,
+    //                                                             -- reporteiluminacionpuntos_concepto,
+    //                                                             -- reporteiluminacionpuntos_nopoe,
+    //                                                             -- reporteiluminacionpuntos_fechaeval,
+    //                                                             -- reporteiluminacionpuntos_horario1,
+    //                                                             -- reporteiluminacionpuntos_horario2,
+    //                                                             -- reporteiluminacionpuntos_horario3,
+    //                                                             --  reporteiluminacionpuntos_luxmed1mayor,
+    //                                                             --  reporteiluminacionpuntos_luxmed2mayor,
+    //                                                             --  reporteiluminacionpuntos_luxmed3mayor,
+    //                                                             -- IF(lux = 1, reporteiluminacionpuntos_lux, "N/A") AS lux,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed1mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed1), reporteiluminacionpuntos_luxmed1)), "N/A") AS luxmed1,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed2mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed2), reporteiluminacionpuntos_luxmed2)), "N/A") AS luxmed2,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed3mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed3), reporteiluminacionpuntos_luxmed3)), "N/A") AS luxmed3,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 < 0 OR (reporteiluminacionpuntos_luxmed1 > 0 AND reporteiluminacionpuntos_luxmed1 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed1_color,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 < 0 OR (reporteiluminacionpuntos_luxmed2 > 0 AND reporteiluminacionpuntos_luxmed2 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed2_color,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 < 0 OR (reporteiluminacionpuntos_luxmed3 > 0 AND reporteiluminacionpuntos_luxmed3 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed3_color,
+    //                                                             IF(lux = 1, IF(total_lux = 3, "Dentro de norma", "Fuera de norma"), "N/A") AS lux_resultado,
+    //                                                             -- IF(lux = 1, IF(total_lux = 3, "#27AE60", "#C0392B"), "#7F8C8D") AS lux_resultado_color,
+                                                                
+    //                                                             -- IF(frp = 1, reporteiluminacionpuntos_frp, "N/A") AS frp,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 = 0, "N/A", reporteiluminacionpuntos_frpmed1), "N/A") AS frpmed1,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 = 0, "N/A", reporteiluminacionpuntos_frpmed2), "N/A") AS frpmed2,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 = 0, "N/A", reporteiluminacionpuntos_frpmed3), "N/A") AS frpmed3,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 < 0 OR (reporteiluminacionpuntos_frpmed1 > 0 AND reporteiluminacionpuntos_frpmed1 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed1_color,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 < 0 OR (reporteiluminacionpuntos_frpmed2 > 0 AND reporteiluminacionpuntos_frpmed2 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed2_color,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 < 0 OR (reporteiluminacionpuntos_frpmed3 > 0 AND reporteiluminacionpuntos_frpmed3 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed3_color,
+    //                                                             -- IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "N/A", IF(total_frp = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frp_resultado, 
+    //                                                             -- IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "#7F8C8D", IF(total_frp = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frp_resultado_color, 
+                                                                
+    //                                                             -- IF(frpt = 1, reporteiluminacionpuntos_frpt, "N/A") AS frpt,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 = 0, "N/A", reporteiluminacionpuntos_frptmed1), "N/A") AS frptmed1,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 = 0, "N/A", reporteiluminacionpuntos_frptmed2), "N/A") AS frptmed2,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 = 0, "N/A", reporteiluminacionpuntos_frptmed3), "N/A") AS frptmed3,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 < 0 OR (reporteiluminacionpuntos_frptmed1 > 0 AND reporteiluminacionpuntos_frptmed1 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed1_color,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 < 0 OR (reporteiluminacionpuntos_frptmed2 > 0 AND reporteiluminacionpuntos_frptmed2 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed2_color,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 < 0 OR (reporteiluminacionpuntos_frptmed3 > 0 AND reporteiluminacionpuntos_frptmed3 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed3_color,
+    //                                                             -- IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "N/A", IF(total_frpt = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frpt_resultado, 
+    //                                                             -- IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "#7F8C8D", IF(total_frpt = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frpt_resultado_color,
+
+    //                                                             (
+    //                                                                 CASE
+    //                                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "N/A"
+    //                                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "Dentro de norma", "Fuera de norma")
+    //                                                                 END
+    //                                                             ) AS fr_resultado
+    //                                                             -- ,(
+    //                                                             --     CASE
+    //                                                             --         WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "#7F8C8D"
+    //                                                             --         ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "#27AE60", "#C0392B")
+    //                                                             --     END
+    //                                                             -- ) AS fr_resultado_color
+    //                                                         FROM
+    //                                                             (
+    //                                                                 SELECT
+    //                                                                     reporteiluminacionpuntos.id,
+    //                                                                     reporteiluminacionpuntos.proyecto_id,
+    //                                                                     reportearea.reportearea_instalacion AS reporteiluminacionarea_instalacion,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_area_id,
+    //                                                                     reportearea.reportearea_nombre AS reporteiluminacionarea_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id,
+    //                                                                     reportecategoria.reportecategoria_nombre AS reporteiluminacioncategoria_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_ficha,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_concepto,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopoe,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_fechaeval,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario3,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_lux,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3,
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_lux < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_lux = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS lux,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     ) AS total_lux,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frp,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed3,
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_frp < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_frp = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS frp,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     ) AS total_frp,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpt,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed3, 
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_frpt < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_frpt = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS frpt,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     )  AS total_frpt
+    //                                                                 FROM
+    //                                                                     reporteiluminacionpuntos
+    //                                                                     LEFT JOIN reportearea ON reporteiluminacionpuntos.reporteiluminacionpuntos_area_id = reportearea.id
+    //                                                                     LEFT JOIN reportecategoria ON reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id = reportecategoria.id
+    //                                                                 WHERE
+    //                                                                     reporteiluminacionpuntos.proyecto_id = ' . $proyecto_id . ' 
+    //                                                                     AND reporteiluminacionpuntos.registro_id = ' . $reporteiluminacion_id . '
+    //                                                                 ORDER BY
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto ASC
+    //                                                             ) AS TABLA
+    //                                                     ) AS RESULTADO
+    //                                                 WHERE
+    //                                                     lux_resultado = "Fuera de norma" OR fr_resultado = "Fuera de norma"
+    //                                                 GROUP BY
+    //                                                     proyecto_id,
+    //                                                     reporteiluminacioncategoria_nombre
+    //                                                     -- ,lux_resultado,
+    //                                                     -- fr_resultado'));
+
+
+    //             foreach ($categorias as $key => $value) {
+    //                 $categorias_criticas .= '<span style="margin: 10px 0px; text-align: justify; font-size:0.6vw;">♦ ' . $value->reporteiluminacioncategoria_nombre . '</span><br>';
+    //             }
+
+
+    //             //-------------------------------------
+
+
+    //             $resultados = collect(DB::select('CALL sp_reporteiluminaciondashboard_b (?,?)', [$proyecto_id, $reporteiluminacion_id]));
+
+    //             if (count($resultados) > 0) {
+    //                 $iluminacion_datos[] = array(
+    //                     'titulo' => "Dentro de norma",
+    //                     'total' => $resultados[0]->total_iluminacion_dentronorma
+    //                 );
+
+    //                 $iluminacion_datos[] = array(
+    //                     'titulo' => "Fuera de norma",
+    //                     'total' => $resultados[0]->total_iluminacion_fueranorma
+    //                 );
+
+    //                 $reflexion_datos[] = array(
+    //                     'titulo' => "Dentro de norma",
+    //                     'total' => $resultados[0]->total_reflexion_dentronorma
+    //                 );
+
+    //                 $reflexion_datos[] = array(
+    //                     'titulo' => "Fuera de norma",
+    //                     'total' => $resultados[0]->total_reflexion_fueranorma
+    //                 );
+
+    //                 $dato['datos'] = array(
+    //                     'total_iluminacion' => $resultados[0]->total_iluminacion,
+    //                     'total_iluminacion_dentronorma' => $resultados[0]->total_iluminacion_dentronorma,
+    //                     'total_iluminacion_fueranorma' => $resultados[0]->total_iluminacion_fueranorma,
+    //                     'total_reflexion' => $resultados[0]->total_reflexion,
+    //                     'total_reflexion_dentronorma' => $resultados[0]->total_reflexion_dentronorma,
+    //                     'total_reflexion_fueranorma' => $resultados[0]->total_reflexion_fueranorma,
+    //                     'nivel_iluminacion' => $resultados[0]->nivel_iluminacion,
+    //                     'recomendaciones_total' => $resultados[0]->recomendaciones_total
+    //                 );
+    //             } else {
+    //                 $iluminacion_datos[] = array(
+    //                     'titulo' => "Sin evaluar",
+    //                     'total' => 100.1
+    //                 );
+
+    //                 $reflexion_datos[] = array(
+    //                     'titulo' => "Sin evaluar",
+    //                     'total' => 100.1
+    //                 );
+
+    //                 $dato['datos'] = array(
+    //                     'total_iluminacion' => 0,
+    //                     'total_iluminacion_dentronorma' => 0,
+    //                     'total_iluminacion_fueranorma' => 0,
+    //                     'total_reflexion' => 0,
+    //                     'total_reflexion_dentronorma' => 0,
+    //                     'total_reflexion_fueranorma' => 0,
+    //                     'nivel_iluminacion' => 0,
+    //                     'recomendaciones_total' => 0
+    //                 );
+    //             }
+    //         } else {
+    //             $areas = DB::select('SELECT
+    //                                     reporteiluminacionarea_nombre,
+                                        
+    //                                      -- COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL)) AS total_iluminacion,
+    //                                      -- COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) AS total_iluminacion_dentronorma,
+    //                                      -- COUNT(IF(lux_resultado = "Fuera de norma", lux_resultado, NULL)) AS total_iluminacion_fueranorma,
+    //                                      -- CONCAT(IFNULL((
+    //                                      --     ROUND((ROUND(COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) / COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL)), 3) * 100), 1)
+    //                                      -- ), 0), " %") AS iluminacion_porcentaje_cumplimiento,
+                                         
+    //                                      -- COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL)) AS total_reflexion,
+    //                                      -- COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL)) AS total_reflexion_dentronorma,
+    //                                      -- COUNT(IF(fr_resultado = "Fuera de norma", fr_resultado, NULL)) AS total_reflexion_fueranorma,
+    //                                      -- CONCAT(IFNULL((
+    //                                      --     ROUND((ROUND(COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL)) / COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL)), 3) * 100), 1)
+    //                                      -- ), 0), " %") AS reflexion_porcentaje_cumplimiento,
+                                        
+    //                                     (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))) AS total,
+    //                                     (COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) AS total_dentronorma,
+    //                                     (COUNT(IF(lux_resultado = "Fuera de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Fuera de norma", fr_resultado, NULL))) AS total_fueranorma,
+    //                                     IFNULL((
+    //                                         ROUND((ROUND((COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) / (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))), 3) * 100), 1)
+    //                                     ), 0) AS porcentaje_cumplimiento,
+    //                                     (
+    //                                         CASE
+    //                                             WHEN IFNULL((ROUND((ROUND((COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) / (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))), 3) * 100), 1)), 0) >= 90 THEN "#8ee66b"
+    //                                             WHEN IFNULL((ROUND((ROUND((COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) + COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL))) / (COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL))  + COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL))), 3) * 100), 1)), 0) >= 50 THEN "#ffb22b"
+    //                                             ELSE "#fc4b6c"
+    //                                         END
+    //                                     ) AS color
+    //                                 FROM
+    //                                     (
+    //                                         SELECT
+    //                                             id,
+    //                                             proyecto_id,
+    //                                             reporteiluminacionarea_instalacion,
+    //                                             reporteiluminacionpuntos_area_id,
+    //                                             reporteiluminacionarea_nombre,
+    //                                             reporteiluminacionpuntos_categoria_id,
+    //                                             reporteiluminacioncategoria_nombre,
+    //                                             reporteiluminacionpuntos_nombre,
+    //                                             reporteiluminacionpuntos_ficha,
+    //                                             reporteiluminacionpuntos_nopunto,
+    //                                             reporteiluminacionpuntos_concepto,
+    //                                             reporteiluminacionpuntos_nopoe,
+    //                                             reporteiluminacionpuntos_fechaeval,
+    //                                             reporteiluminacionpuntos_horario1,
+    //                                             reporteiluminacionpuntos_horario2,
+    //                                             reporteiluminacionpuntos_horario3,
+    //                                             --  reporteiluminacionpuntos_luxmed1mayor,
+    //                                             --  reporteiluminacionpuntos_luxmed2mayor,
+    //                                             --  reporteiluminacionpuntos_luxmed3mayor,
+    //                                             IF(lux = 1, reporteiluminacionpuntos_lux, "N/A") AS lux,        
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed1mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed1), reporteiluminacionpuntos_luxmed1)), "N/A") AS luxmed1,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed2mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed2), reporteiluminacionpuntos_luxmed2)), "N/A") AS luxmed2,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed3mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed3), reporteiluminacionpuntos_luxmed3)), "N/A") AS luxmed3,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 < 0 OR (reporteiluminacionpuntos_luxmed1 > 0 AND reporteiluminacionpuntos_luxmed1 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed1_color,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 < 0 OR (reporteiluminacionpuntos_luxmed2 > 0 AND reporteiluminacionpuntos_luxmed2 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed2_color,
+    //                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 < 0 OR (reporteiluminacionpuntos_luxmed3 > 0 AND reporteiluminacionpuntos_luxmed3 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed3_color,
+    //                                             IF(lux = 1, IF(total_lux = 3, "Dentro de norma", "Fuera de norma"), "N/A") AS lux_resultado,
+    //                                             IF(lux = 1, IF(total_lux = 3, "#27AE60", "#C0392B"), "#7F8C8D") AS lux_resultado_color,
+                                                
+    //                                             IF(frp = 1, reporteiluminacionpuntos_frp, "N/A") AS frp,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 = 0, "N/A", reporteiluminacionpuntos_frpmed1), "N/A") AS frpmed1,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 = 0, "N/A", reporteiluminacionpuntos_frpmed2), "N/A") AS frpmed2,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 = 0, "N/A", reporteiluminacionpuntos_frpmed3), "N/A") AS frpmed3,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 < 0 OR (reporteiluminacionpuntos_frpmed1 > 0 AND reporteiluminacionpuntos_frpmed1 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed1_color,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 < 0 OR (reporteiluminacionpuntos_frpmed2 > 0 AND reporteiluminacionpuntos_frpmed2 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed2_color,
+    //                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 < 0 OR (reporteiluminacionpuntos_frpmed3 > 0 AND reporteiluminacionpuntos_frpmed3 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed3_color,
+    //                                             IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "N/A", IF(total_frp = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frp_resultado, 
+    //                                             IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "#7F8C8D", IF(total_frp = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frp_resultado_color, 
+                                                
+    //                                             IF(frpt = 1, reporteiluminacionpuntos_frpt, "N/A") AS frpt,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 = 0, "N/A", reporteiluminacionpuntos_frptmed1), "N/A") AS frptmed1,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 = 0, "N/A", reporteiluminacionpuntos_frptmed2), "N/A") AS frptmed2,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 = 0, "N/A", reporteiluminacionpuntos_frptmed3), "N/A") AS frptmed3,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 < 0 OR (reporteiluminacionpuntos_frptmed1 > 0 AND reporteiluminacionpuntos_frptmed1 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed1_color,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 < 0 OR (reporteiluminacionpuntos_frptmed2 > 0 AND reporteiluminacionpuntos_frptmed2 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed2_color,
+    //                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 < 0 OR (reporteiluminacionpuntos_frptmed3 > 0 AND reporteiluminacionpuntos_frptmed3 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed3_color,
+    //                                             IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "N/A", IF(total_frpt = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frpt_resultado, 
+    //                                             IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "#7F8C8D", IF(total_frpt = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frpt_resultado_color,
+
+    //                                             (
+    //                                                 CASE
+    //                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "N/A"
+    //                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "Dentro de norma", "Fuera de norma")
+    //                                                 END
+    //                                             ) AS fr_resultado,
+    //                                             (
+    //                                                 CASE
+    //                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "#7F8C8D"
+    //                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "#27AE60", "#C0392B")
+    //                                                 END
+    //                                             ) AS fr_resultado_color
+    //                                         FROM
+    //                                             (
+    //                                                 SELECT
+    //                                                     reporteiluminacionpuntos.id,
+    //                                                     reporteiluminacionpuntos.proyecto_id,
+    //                                                     reporteiluminacionarea.reporteiluminacionarea_instalacion,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_area_id,
+    //                                                     reporteiluminacionarea.reporteiluminacionarea_nombre,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id,
+    //                                                     reporteiluminacioncategoria.reporteiluminacioncategoria_nombre,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nombre,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_ficha,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_concepto,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopoe,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_fechaeval,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario3,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_lux,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3,
+    //                                                     (
+    //                                                         CASE
+    //                                                             WHEN reporteiluminacionpuntos_lux < 0 THEN 0
+    //                                                             WHEN reporteiluminacionpuntos_lux = 0 THEN 0
+    //                                                             ELSE 1
+    //                                                         END
+    //                                                     ) AS lux,
+    //                                                     (
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed1 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed1 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed1 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed2 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed2 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed2 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed3 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed3 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_luxmed3 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                     ) AS total_lux,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1mayor,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2mayor,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3mayor,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frp,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed3,
+    //                                                     (
+    //                                                         CASE
+    //                                                             WHEN reporteiluminacionpuntos_frp < 0 THEN 0
+    //                                                             WHEN reporteiluminacionpuntos_frp = 0 THEN 0
+    //                                                             ELSE 1
+    //                                                         END
+    //                                                     ) AS frp,
+    //                                                     (
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed1 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed1 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed1 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed2 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed2 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed2 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed3 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed3 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frpmed3 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                     ) AS total_frp,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpt,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed1,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed2,
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed3, 
+    //                                                     (
+    //                                                         CASE
+    //                                                             WHEN reporteiluminacionpuntos_frpt < 0 THEN 0
+    //                                                             WHEN reporteiluminacionpuntos_frpt = 0 THEN 0
+    //                                                             ELSE 1
+    //                                                         END
+    //                                                     ) AS frpt,
+    //                                                     (
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed1 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed1 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed1 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed2 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed2 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed2 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                         +
+    //                                                         (
+    //                                                             CASE
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed3 < 0 THEN 0
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed3 = 0 THEN 1
+    //                                                                 WHEN reporteiluminacionpuntos_frptmed3 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                 ELSE 0
+    //                                                             END
+    //                                                         )
+    //                                                     )  AS total_frpt
+    //                                                 FROM
+    //                                                     reporteiluminacionpuntos
+    //                                                     LEFT JOIN reporteiluminacionarea ON reporteiluminacionpuntos.reporteiluminacionpuntos_area_id = reporteiluminacionarea.id
+    //                                                     LEFT JOIN reporteiluminacioncategoria ON reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id = reporteiluminacioncategoria.id
+    //                                                 WHERE
+    //                                                     reporteiluminacionpuntos.proyecto_id = ' . $proyecto_id . '
+    //                                                     AND reporteiluminacionpuntos.registro_id = ' . $reporteiluminacion_id . '
+    //                                                 ORDER BY
+    //                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto ASC
+    //                                             ) AS TABLA
+    //                                     ) AS RESULTADO
+    //                                 GROUP BY
+    //                                     reporteiluminacionarea_nombre');
+
+
+
+    //             if (count($areas) > 11) {
+    //                 $col = 'col-4';
+    //             } else if (count($areas) > 6) {
+    //                 $col = 'col-6';
+    //             } else {
+    //                 $col = 'col-12';
+    //             }
+
+
+    //             foreach ($areas as $key => $value) {
+    //                 $areas_cumplimiento .= '<div class="' . $col . '" style="display: inline-block; text-align: left;">
+    //                                             <h6 class="m-t-30" style="margin: 0px; font-size:0.6vw;">' . $value->reporteiluminacionarea_nombre . ' <span class="pull-right">' . $value->porcentaje_cumplimiento . '%</span></h6>
+    //                                             <div class="progress" style="margin-bottom: 8px;">
+    //                                                 <div class="progress-bar" role="progressbar" style="width: ' . $value->porcentaje_cumplimiento . '%; height: 10px; background: #8ee66b;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+    //                                             </div>
+    //                                         </div>';
+    //             }
+
+
+    //             //-------------------------------------
+
+
+    //             $categorias = collect(DB::select('SELECT
+    //                                                     proyecto_id,
+    //                                                     reporteiluminacioncategoria_nombre
+    //                                                     -- lux_resultado,
+    //                                                     -- fr_resultado
+    //                                                 FROM
+    //                                                     (
+    //                                                         SELECT
+    //                                                             id,
+    //                                                             proyecto_id,
+    //                                                             reporteiluminacionarea_instalacion,
+    //                                                             -- reporteiluminacionpuntos_area_id,
+    //                                                             reporteiluminacionarea_nombre,
+    //                                                             -- reporteiluminacionpuntos_categoria_id,
+    //                                                             reporteiluminacioncategoria_nombre,
+    //                                                             -- reporteiluminacionpuntos_nombre,
+    //                                                             -- reporteiluminacionpuntos_ficha,
+    //                                                             -- reporteiluminacionpuntos_nopunto,
+    //                                                             -- reporteiluminacionpuntos_concepto,
+    //                                                             -- reporteiluminacionpuntos_nopoe,
+    //                                                             -- reporteiluminacionpuntos_fechaeval,
+    //                                                             -- reporteiluminacionpuntos_horario1,
+    //                                                             -- reporteiluminacionpuntos_horario2,
+    //                                                             -- reporteiluminacionpuntos_horario3,
+    //                                                             --  reporteiluminacionpuntos_luxmed1mayor,
+    //                                                             --  reporteiluminacionpuntos_luxmed2mayor,
+    //                                                             --  reporteiluminacionpuntos_luxmed3mayor,
+    //                                                             -- IF(lux = 1, reporteiluminacionpuntos_lux, "N/A") AS lux,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed1mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed1), reporteiluminacionpuntos_luxmed1)), "N/A") AS luxmed1,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed2mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed2), reporteiluminacionpuntos_luxmed2)), "N/A") AS luxmed2,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed3mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed3), reporteiluminacionpuntos_luxmed3)), "N/A") AS luxmed3,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 < 0 OR (reporteiluminacionpuntos_luxmed1 > 0 AND reporteiluminacionpuntos_luxmed1 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed1_color,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 < 0 OR (reporteiluminacionpuntos_luxmed2 > 0 AND reporteiluminacionpuntos_luxmed2 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed2_color,
+    //                                                             -- IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 < 0 OR (reporteiluminacionpuntos_luxmed3 > 0 AND reporteiluminacionpuntos_luxmed3 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed3_color,
+    //                                                             IF(lux = 1, IF(total_lux = 3, "Dentro de norma", "Fuera de norma"), "N/A") AS lux_resultado,
+    //                                                             -- IF(lux = 1, IF(total_lux = 3, "#27AE60", "#C0392B"), "#7F8C8D") AS lux_resultado_color,
+                                                                
+    //                                                             -- IF(frp = 1, reporteiluminacionpuntos_frp, "N/A") AS frp,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 = 0, "N/A", reporteiluminacionpuntos_frpmed1), "N/A") AS frpmed1,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 = 0, "N/A", reporteiluminacionpuntos_frpmed2), "N/A") AS frpmed2,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 = 0, "N/A", reporteiluminacionpuntos_frpmed3), "N/A") AS frpmed3,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 < 0 OR (reporteiluminacionpuntos_frpmed1 > 0 AND reporteiluminacionpuntos_frpmed1 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed1_color,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 < 0 OR (reporteiluminacionpuntos_frpmed2 > 0 AND reporteiluminacionpuntos_frpmed2 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed2_color,
+    //                                                             -- IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 < 0 OR (reporteiluminacionpuntos_frpmed3 > 0 AND reporteiluminacionpuntos_frpmed3 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed3_color,
+    //                                                             -- IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "N/A", IF(total_frp = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frp_resultado, 
+    //                                                             -- IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "#7F8C8D", IF(total_frp = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frp_resultado_color, 
+                                                                
+    //                                                             -- IF(frpt = 1, reporteiluminacionpuntos_frpt, "N/A") AS frpt,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 = 0, "N/A", reporteiluminacionpuntos_frptmed1), "N/A") AS frptmed1,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 = 0, "N/A", reporteiluminacionpuntos_frptmed2), "N/A") AS frptmed2,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 = 0, "N/A", reporteiluminacionpuntos_frptmed3), "N/A") AS frptmed3,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 < 0 OR (reporteiluminacionpuntos_frptmed1 > 0 AND reporteiluminacionpuntos_frptmed1 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed1_color,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 < 0 OR (reporteiluminacionpuntos_frptmed2 > 0 AND reporteiluminacionpuntos_frptmed2 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed2_color,
+    //                                                             -- IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 < 0 OR (reporteiluminacionpuntos_frptmed3 > 0 AND reporteiluminacionpuntos_frptmed3 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed3_color,
+    //                                                             -- IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "N/A", IF(total_frpt = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frpt_resultado, 
+    //                                                             -- IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "#7F8C8D", IF(total_frpt = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frpt_resultado_color,
+
+    //                                                             (
+    //                                                                 CASE
+    //                                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "N/A"
+    //                                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "Dentro de norma", "Fuera de norma")
+    //                                                                 END
+    //                                                             ) AS fr_resultado
+    //                                                             -- ,(
+    //                                                             --     CASE
+    //                                                             --         WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "#7F8C8D"
+    //                                                             --         ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "#27AE60", "#C0392B")
+    //                                                             --     END
+    //                                                             -- ) AS fr_resultado_color
+    //                                                         FROM
+    //                                                             (
+    //                                                                 SELECT
+    //                                                                     reporteiluminacionpuntos.id,
+    //                                                                     reporteiluminacionpuntos.proyecto_id,
+    //                                                                     reporteiluminacionarea.reporteiluminacionarea_instalacion,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_area_id,
+    //                                                                     reporteiluminacionarea.reporteiluminacionarea_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id,
+    //                                                                     reporteiluminacioncategoria.reporteiluminacioncategoria_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_ficha,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_concepto,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopoe,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_fechaeval,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario3,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_lux,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3,
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_lux < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_lux = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS lux,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     ) AS total_lux,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frp,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed3,
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_frp < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_frp = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS frp,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     ) AS total_frp,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpt,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed3, 
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_frpt < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_frpt = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS frpt,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     )  AS total_frpt
+    //                                                                 FROM
+    //                                                                     reporteiluminacionpuntos
+    //                                                                     LEFT JOIN reporteiluminacionarea ON reporteiluminacionpuntos.reporteiluminacionpuntos_area_id = reporteiluminacionarea.id
+    //                                                                     LEFT JOIN reporteiluminacioncategoria ON reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id = reporteiluminacioncategoria.id
+    //                                                                 WHERE
+    //                                                                     reporteiluminacionpuntos.proyecto_id = ' . $proyecto_id . ' 
+    //                                                                     AND reporteiluminacionpuntos.registro_id = ' . $reporteiluminacion_id . '
+    //                                                                 ORDER BY
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto ASC
+    //                                                             ) AS TABLA
+    //                                                     ) AS RESULTADO
+    //                                                 WHERE
+    //                                                     lux_resultado = "Fuera de norma" OR fr_resultado = "Fuera de norma"
+    //                                                 GROUP BY
+    //                                                     proyecto_id,
+    //                                                     reporteiluminacioncategoria_nombre
+    //                                                     -- ,lux_resultado,
+    //                                                     -- fr_resultado'));
+
+
+    //             foreach ($categorias as $key => $value) {
+    //                 $categorias_criticas .= '<span style="margin: 10px 0px; text-align: justify; font-size:0.6vw;">♦ ' . $value->reporteiluminacioncategoria_nombre . '</span><br>';
+    //             }
+
+
+    //             //-------------------------------------
+
+
+    //             $resultados = collect(DB::select('SELECT
+    //                                                     RESULTADO.proyecto_id,
+    //                                                     COUNT(IF(lux_resultado != "N/A", lux_resultado, NULL)) AS total_iluminacion,
+    //                                                     COUNT(IF(lux_resultado = "Dentro de norma", lux_resultado, NULL)) AS total_iluminacion_dentronorma,
+    //                                                     COUNT(IF(lux_resultado = "Fuera de norma", lux_resultado, NULL)) AS total_iluminacion_fueranorma,
+    //                                                     COUNT(IF(fr_resultado != "N/A", fr_resultado, NULL)) AS total_reflexion,
+    //                                                     COUNT(IF(fr_resultado = "Dentro de norma", fr_resultado, NULL)) AS total_reflexion_dentronorma,
+    //                                                     COUNT(IF(fr_resultado = "Fuera de norma", fr_resultado, NULL)) AS total_reflexion_fueranorma,
+                                                        
+    //                                                     CONCAT(
+    //                                                          (
+    //                                                             CASE
+    //                                                                 WHEN 
+    //                                                                     MIN(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL)) < MIN(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL)) 
+    //                                                                     AND MIN(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL)) < MIN(IF(reporteiluminacionpuntos_luxmed3 > 0, reporteiluminacionpuntos_luxmed3, NULL)) 
+    //                                                                     THEN MIN(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL))
+    //                                                                 WHEN 
+    //                                                                     MIN(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL)) < MIN(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL)) 
+    //                                                                     AND MIN(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL)) < MIN(IF(reporteiluminacionpuntos_luxmed3 > 0, reporteiluminacionpuntos_luxmed3, NULL)) 
+    //                                                                     THEN MIN(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL))
+    //                                                                 ELSE 
+    //                                                                     MIN(IF(reporteiluminacionpuntos_luxmed3 > 0, reporteiluminacionpuntos_luxmed3, NULL))
+    //                                                             END
+    //                                                          ),
+    //                                                          "-",
+    //                                                          (
+    //                                                             CASE
+    //                                                                 WHEN 
+    //                                                                     MAX(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL)) > MAX(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL)) 
+    //                                                                     AND MAX(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL)) > MAX(IF(reporteiluminacionpuntos_luxmed3 > 0, reporteiluminacionpuntos_luxmed3, NULL)) 
+    //                                                                     THEN MAX(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL))
+    //                                                                 WHEN 
+    //                                                                     MAX(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL)) > MAX(IF(reporteiluminacionpuntos_luxmed1 > 0, reporteiluminacionpuntos_luxmed1, NULL)) 
+    //                                                                     AND MAX(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL)) > MAX(IF(reporteiluminacionpuntos_luxmed3 > 0, reporteiluminacionpuntos_luxmed3, NULL)) 
+    //                                                                     THEN MAX(IF(reporteiluminacionpuntos_luxmed2 > 0, reporteiluminacionpuntos_luxmed2, NULL))
+    //                                                                 ELSE 
+    //                                                                     MAX(IF(reporteiluminacionpuntos_luxmed3 > 0, reporteiluminacionpuntos_luxmed3, NULL))
+    //                                                             END
+    //                                                          ),
+    //                                                          " Luxes<br>Medición ",
+    //                                                          (
+    //                                                              IF(SUM(IF(reporteiluminacionpuntos_horario1 != "N/A", 1, 0)) > 0, 1, 0) +
+    //                                                              IF(SUM(IF(reporteiluminacionpuntos_horario2 != "N/A", 1, 0)) > 0, 1, 0) +
+    //                                                              IF(SUM(IF(reporteiluminacionpuntos_horario3 != "N/A", 1, 0)) > 0, 1, 0)
+    //                                                          )
+    //                                                      ) AS nivel_iluminacion,
+
+    //                                                     IFNULL((
+    //                                                         SELECT
+    //                                                             COUNT(reporterecomendaciones.id)
+    //                                                         FROM
+    //                                                             reporterecomendaciones
+    //                                                         WHERE
+    //                                                             reporterecomendaciones.proyecto_id = RESULTADO.proyecto_id
+    //                                                             AND reporterecomendaciones.agente_nombre = "Iluminación"
+    //                                                      ), 0) AS recomendaciones_total
+    //                                                 FROM
+    //                                                     (
+    //                                                         SELECT
+    //                                                             id,
+    //                                                             proyecto_id,
+    //                                                             reporteiluminacionarea_instalacion,
+    //                                                             reporteiluminacionpuntos_area_id,
+    //                                                             reporteiluminacionarea_nombre,
+    //                                                             reporteiluminacionpuntos_categoria_id,
+    //                                                             reporteiluminacioncategoria_nombre,
+    //                                                             reporteiluminacionpuntos_nombre,
+    //                                                             reporteiluminacionpuntos_ficha,
+    //                                                             reporteiluminacionpuntos_nopunto,
+    //                                                             reporteiluminacionpuntos_concepto,
+    //                                                             reporteiluminacionpuntos_nopoe,
+    //                                                             reporteiluminacionpuntos_fechaeval,
+    //                                                             reporteiluminacionpuntos_horario1,
+    //                                                             reporteiluminacionpuntos_horario2,
+    //                                                             reporteiluminacionpuntos_horario3,
+    //                                                             --  reporteiluminacionpuntos_luxmed1mayor,
+    //                                                             --  reporteiluminacionpuntos_luxmed2mayor,
+    //                                                             --  reporteiluminacionpuntos_luxmed3mayor,
+    //                                                             IF(lux = 1, reporteiluminacionpuntos_lux, "N/A") AS lux,
+    //                                                             IF(reporteiluminacionpuntos_luxmed1 < reporteiluminacionpuntos_lux, reporteiluminacionpuntos_luxmed1, 0) AS reporteiluminacionpuntos_luxmed1,
+    //                                                             IF(reporteiluminacionpuntos_luxmed2 < reporteiluminacionpuntos_lux, reporteiluminacionpuntos_luxmed2, 0) AS reporteiluminacionpuntos_luxmed2,
+    //                                                             IF(reporteiluminacionpuntos_luxmed3 < reporteiluminacionpuntos_lux, reporteiluminacionpuntos_luxmed3, 0) AS reporteiluminacionpuntos_luxmed3,
+    //                                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed1mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed1), reporteiluminacionpuntos_luxmed1)), "N/A") AS luxmed1,
+    //                                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed2mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed2), reporteiluminacionpuntos_luxmed2)), "N/A") AS luxmed2,
+    //                                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 = 0, "N/A", IF(reporteiluminacionpuntos_luxmed3mayor = 1, CONCAT("> ", reporteiluminacionpuntos_luxmed3), reporteiluminacionpuntos_luxmed3)), "N/A") AS luxmed3,
+    //                                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed1 < 0 OR (reporteiluminacionpuntos_luxmed1 > 0 AND reporteiluminacionpuntos_luxmed1 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed1_color,
+    //                                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed2 < 0 OR (reporteiluminacionpuntos_luxmed2 > 0 AND reporteiluminacionpuntos_luxmed2 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed2_color,
+    //                                                             IF(lux = 1, IF(reporteiluminacionpuntos_luxmed3 < 0 OR (reporteiluminacionpuntos_luxmed3 > 0 AND reporteiluminacionpuntos_luxmed3 < reporteiluminacionpuntos_lux), "#F00", "inherit"), "inherit") AS luxmed3_color,
+    //                                                             IF(lux = 1, IF(total_lux = 3, "Dentro de norma", "Fuera de norma"), "N/A") AS lux_resultado,
+    //                                                             IF(lux = 1, IF(total_lux = 3, "#27AE60", "#C0392B"), "#7F8C8D") AS lux_resultado_color,
+                                                                
+    //                                                             IF(frp = 1, reporteiluminacionpuntos_frp, "N/A") AS frp,
+    //                                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 = 0, "N/A", reporteiluminacionpuntos_frpmed1), "N/A") AS frpmed1,
+    //                                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 = 0, "N/A", reporteiluminacionpuntos_frpmed2), "N/A") AS frpmed2,
+    //                                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 = 0, "N/A", reporteiluminacionpuntos_frpmed3), "N/A") AS frpmed3,
+    //                                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed1 < 0 OR (reporteiluminacionpuntos_frpmed1 > 0 AND reporteiluminacionpuntos_frpmed1 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed1_color,
+    //                                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed2 < 0 OR (reporteiluminacionpuntos_frpmed2 > 0 AND reporteiluminacionpuntos_frpmed2 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed2_color,
+    //                                                             IF(frp = 1, IF(reporteiluminacionpuntos_frpmed3 < 0 OR (reporteiluminacionpuntos_frpmed3 > 0 AND reporteiluminacionpuntos_frpmed3 > reporteiluminacionpuntos_frp), "#F00", "inherit"), "inherit") AS frpmed3_color,
+    //                                                             IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "N/A", IF(total_frp = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frp_resultado, 
+    //                                                             IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, "#7F8C8D", IF(total_frp = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frp_resultado_color, 
+                                                                
+    //                                                             IF(frpt = 1, reporteiluminacionpuntos_frpt, "N/A") AS frpt,
+    //                                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 = 0, "N/A", reporteiluminacionpuntos_frptmed1), "N/A") AS frptmed1,
+    //                                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 = 0, "N/A", reporteiluminacionpuntos_frptmed2), "N/A") AS frptmed2,
+    //                                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 = 0, "N/A", reporteiluminacionpuntos_frptmed3), "N/A") AS frptmed3,
+    //                                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed1 < 0 OR (reporteiluminacionpuntos_frptmed1 > 0 AND reporteiluminacionpuntos_frptmed1 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed1_color,
+    //                                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed2 < 0 OR (reporteiluminacionpuntos_frptmed2 > 0 AND reporteiluminacionpuntos_frptmed2 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed2_color,
+    //                                                             IF(frpt = 1, IF(reporteiluminacionpuntos_frptmed3 < 0 OR (reporteiluminacionpuntos_frptmed3 > 0 AND reporteiluminacionpuntos_frptmed3 > reporteiluminacionpuntos_frpt), "#F00", "inherit"), "inherit") AS frptmed3_color,
+    //                                                             IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "N/A", IF(total_frpt = 3, "Dentro de norma", "Fuera de norma")), "N/A") AS frpt_resultado, 
+    //                                                             IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, "#7F8C8D", IF(total_frpt = 3, "#27AE60", "#C0392B")), "#7F8C8D") AS frpt_resultado_color,
+
+    //                                                             (
+    //                                                                 CASE
+    //                                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "N/A"
+    //                                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "Dentro de norma", "Fuera de norma")
+    //                                                                 END
+    //                                                             ) AS fr_resultado,
+    //                                                             (
+    //                                                                 CASE
+    //                                                                     WHEN (reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3 + reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0 THEN "#7F8C8D"
+    //                                                                     ELSE IF((IF(frp = 1, IF((reporteiluminacionpuntos_frpmed1 + reporteiluminacionpuntos_frpmed2 + reporteiluminacionpuntos_frpmed3) = 0, 1, IF(total_frp = 3, 1, 0)), 1) + IF(frpt = 1, IF((reporteiluminacionpuntos_frptmed1 + reporteiluminacionpuntos_frptmed2 + reporteiluminacionpuntos_frptmed1) = 0, 1, IF(total_frpt = 3, 1, 0)), 1)) = 2, "#27AE60", "#C0392B")
+    //                                                                 END
+    //                                                             ) AS fr_resultado_color
+    //                                                         FROM
+    //                                                             (
+    //                                                                 SELECT
+    //                                                                     reporteiluminacionpuntos.id,
+    //                                                                     reporteiluminacionpuntos.proyecto_id,
+    //                                                                     reporteiluminacionarea.reporteiluminacionarea_instalacion,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_area_id,
+    //                                                                     reporteiluminacionarea.reporteiluminacionarea_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id,
+    //                                                                     reporteiluminacioncategoria.reporteiluminacioncategoria_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nombre,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_ficha,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_concepto,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopoe,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_fechaeval,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_horario3,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_lux,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3,
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_lux < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_lux = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS lux,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed1 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed2 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_luxmed3 >= reporteiluminacionpuntos_lux THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     ) AS total_lux,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed1mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed2mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_luxmed3mayor,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frp,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpmed3,
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_frp < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_frp = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS frp,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed1 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed2 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frpmed3 <= reporteiluminacionpuntos_frp THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     ) AS total_frp,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frpt,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed1,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed2,
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_frptmed3, 
+    //                                                                     (
+    //                                                                         CASE
+    //                                                                             WHEN reporteiluminacionpuntos_frpt < 0 THEN 0
+    //                                                                             WHEN reporteiluminacionpuntos_frpt = 0 THEN 0
+    //                                                                             ELSE 1
+    //                                                                         END
+    //                                                                     ) AS frpt,
+    //                                                                     (
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed1 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed2 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                         +
+    //                                                                         (
+    //                                                                             CASE
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 < 0 THEN 0
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 = 0 THEN 1
+    //                                                                                 WHEN reporteiluminacionpuntos_frptmed3 <= reporteiluminacionpuntos_frpt THEN 1
+    //                                                                                 ELSE 0
+    //                                                                             END
+    //                                                                         )
+    //                                                                     )  AS total_frpt
+    //                                                                 FROM
+    //                                                                     reporteiluminacionpuntos
+    //                                                                     LEFT JOIN reporteiluminacionarea ON reporteiluminacionpuntos.reporteiluminacionpuntos_area_id = reporteiluminacionarea.id
+    //                                                                     LEFT JOIN reporteiluminacioncategoria ON reporteiluminacionpuntos.reporteiluminacionpuntos_categoria_id = reporteiluminacioncategoria.id
+    //                                                                 WHERE
+    //                                                                     reporteiluminacionpuntos.proyecto_id = ' . $proyecto_id . ' 
+    //                                                                     AND reporteiluminacionpuntos.registro_id = ' . $reporteiluminacion_id . '
+    //                                                                 ORDER BY
+    //                                                                     reporteiluminacionpuntos.reporteiluminacionpuntos_nopunto ASC
+    //                                                             ) AS TABLA
+    //                                                     ) AS RESULTADO
+    //                                                 GROUP BY
+    //                                                     proyecto_id'));
+
+    //             if (count($resultados) > 0) {
+    //                 $iluminacion_datos[] = array(
+    //                     'titulo' => "Dentro de norma",
+    //                     'total' => $resultados[0]->total_iluminacion_dentronorma
+    //                 );
+
+    //                 $iluminacion_datos[] = array(
+    //                     'titulo' => "Fuera de norma",
+    //                     'total' => $resultados[0]->total_iluminacion_fueranorma
+    //                 );
+
+    //                 $reflexion_datos[] = array(
+    //                     'titulo' => "Dentro de norma",
+    //                     'total' => $resultados[0]->total_reflexion_dentronorma
+    //                 );
+
+    //                 $reflexion_datos[] = array(
+    //                     'titulo' => "Fuera de norma",
+    //                     'total' => $resultados[0]->total_reflexion_fueranorma
+    //                 );
+
+    //                 $dato['datos'] = array(
+    //                     'total_iluminacion' => $resultados[0]->total_iluminacion,
+    //                     'total_iluminacion_dentronorma' => $resultados[0]->total_iluminacion_dentronorma,
+    //                     'total_iluminacion_fueranorma' => $resultados[0]->total_iluminacion_fueranorma,
+    //                     'total_reflexion' => $resultados[0]->total_reflexion,
+    //                     'total_reflexion_dentronorma' => $resultados[0]->total_reflexion_dentronorma,
+    //                     'total_reflexion_fueranorma' => $resultados[0]->total_reflexion_fueranorma,
+    //                     'nivel_iluminacion' => $resultados[0]->nivel_iluminacion,
+    //                     'recomendaciones_total' => $resultados[0]->recomendaciones_total
+    //                 );
+    //             } else {
+    //                 $iluminacion_datos[] = array(
+    //                     'titulo' => "Sin evaluar",
+    //                     'total' => 100.1
+    //                 );
+
+    //                 $reflexion_datos[] = array(
+    //                     'titulo' => "Sin evaluar",
+    //                     'total' => 100.1
+    //                 );
+
+    //                 $dato['datos'] = array(
+    //                     'total_iluminacion' => 0,
+    //                     'total_iluminacion_dentronorma' => 0,
+    //                     'total_iluminacion_fueranorma' => 0,
+    //                     'total_reflexion' => 0,
+    //                     'total_reflexion_dentronorma' => 0,
+    //                     'total_reflexion_fueranorma' => 0,
+    //                     'nivel_iluminacion' => 0,
+    //                     'recomendaciones_total' => 0
+    //                 );
+    //             }
+    //         }
+
+
+    //         // respuesta
+    //         $dato['areas_cumplimiento'] = $areas_cumplimiento;
+    //         $dato['categorias_criticas'] = $categorias_criticas;
+    //         $dato['iluminacion_datos'] = $iluminacion_datos;
+    //         $dato['reflexion_datos'] = $reflexion_datos;
+    //         $dato["msj"] = 'Datos consultados correctamente';
+    //         return response()->json($dato);
+    //     } catch (Exception $e) {
+    //         $dato['areas_cumplimiento'] = '';
+    //         $dato['categorias_criticas'] = '';
+    //         $dato['iluminacion_datos'] = 0;
+    //         $dato['reflexion_datos'] = 0;
+    //         $dato["msj"] = 'Error ' . $e->getMessage();
+    //         return response()->json($dato);
+    //     }
+    // }
+
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+
+    /*
+    public function reporteiluminaciondashboardgraficas(Request $request)
+    {
+        // dd($request->all());
+        try
+        {
+            $reporteiluminacion = reporteiluminacionModel::findOrFail($request->reporteiluminacion_id);
+
+
+            if ($request->grafica1)
+            {
+                // Codificar imagen recibida como tipo base64
+                $imagen_recibida = explode(',', $request->grafica1); //Archivo foto tipo base64
+                $imagen_nueva = base64_decode($imagen_recibida[1]);
+
+                // Ruta destino archivo
+                $destinoPath = 'reportes/proyecto/'.$reporteiluminacion->proyecto_id.'/'.$reporteiluminacion->agente_nombre.'/'.$reporteiluminacion->id.'/graficas/grafica_1.jpg'; // AREAS CRITICAS
+
+                // Guardar Foto
+                Storage::put($destinoPath, $imagen_nueva); // Guardar en storage
+                // file_put_contents(public_path('/imagen.jpg'), $imagen_nueva); // Guardar en public
+            }
+
+
+            if ($request->grafica_iluminacion)
+            {
+                // Codificar imagen recibida como tipo base64
+                $imagen_recibida = explode(',', $request->grafica_iluminacion); //Archivo foto tipo base64
+                $imagen_nueva = base64_decode($imagen_recibida[1]);
+
+                // Ruta destino archivo
+                $destinoPath = 'reportes/proyecto/'.$reporteiluminacion->proyecto_id.'/'.$reporteiluminacion->agente_nombre.'/'.$reporteiluminacion->id.'/graficas/grafica_2.jpg'; // ILUMINACION
+
+                // Guardar Foto
+                Storage::put($destinoPath, $imagen_nueva); // Guardar en storage
+                // file_put_contents(public_path('/imagen.jpg'), $imagen_nueva); // Guardar en public
+            }
+
+
+            if ($request->grafica_reflexion)
+            {
+                // Codificar imagen recibida como tipo base64
+                $imagen_recibida = explode(',', $request->grafica_reflexion); //Archivo foto tipo base64
+                $imagen_nueva = base64_decode($imagen_recibida[1]);
+
+                // Ruta destino archivo
+                $destinoPath = 'reportes/proyecto/'.$reporteiluminacion->proyecto_id.'/'.$reporteiluminacion->agente_nombre.'/'.$reporteiluminacion->id.'/graficas/grafica_3.jpg'; // REFLEXION
+
+                // Guardar Foto
+                Storage::put($destinoPath, $imagen_nueva); // Guardar en storage
+                // file_put_contents(public_path('/imagen.jpg'), $imagen_nueva); // Guardar en public
+            }
+
+
+            // Mensaje
+            $dato["msj"] = 'Imagen guardada correctamente';
+            return response()->json($dato);
+        }
+        catch(Exception $e)
+        {
+            $dato["msj"] = 'Error '.$e->getMessage();
+            return response()->json($dato);
+        }
+    }
+    */
+
+
+
     public function reporteiluminaciondashboard($proyecto_id, $reporteiluminacion_id, $areas_poe)
     {
         try {
@@ -4788,6 +6292,50 @@ class reporteiluminacionController extends Controller
             }
 
 
+            // Nivel de iluminación: rango de mediciones fuera de norma.
+            // Se consideran únicamente valores positivos de los periodos disponibles.
+            // Aplica tanto al procedimiento almacenado como a la consulta directa.
+            $consultaNivel = DB::table('reporteiluminacionpuntos')
+                ->where('proyecto_id', $proyecto_id)
+                ->where('registro_id', $reporteiluminacion_id);
+
+            for ($i = 1; $i <= 3; $i++) {
+                $campo = 'reporteiluminacionpuntos_luxmed' . $i;
+                $condicion = "$campo > 0 AND $campo < reporteiluminacionpuntos_lux";
+
+                $consultaNivel->selectRaw("MIN(CASE WHEN $condicion THEN $campo END) AS minimo$i")
+                    ->selectRaw("MAX(CASE WHEN $condicion THEN $campo END) AS maximo$i")
+                    ->selectRaw("COUNT(CASE WHEN $campo > 0 THEN 1 END) AS periodo$i");
+            }
+
+            $nivel = $consultaNivel->first();
+            $minimos = [];
+            $maximos = [];
+            $totalPeriodos = 0;
+
+            for ($i = 1; $i <= 3; $i++) {
+                $minimo = $nivel->{'minimo' . $i};
+                $maximo = $nivel->{'maximo' . $i};
+
+                if ($minimo !== null && $maximo !== null) {
+                    $minimos[] = $minimo;
+                    $maximos[] = $maximo;
+                }
+
+                if ($nivel->{'periodo' . $i} > 0) {
+                    $totalPeriodos++;
+                }
+            }
+
+            if (!empty($minimos)) {
+                $dato['datos']['nivel_iluminacion'] = min($minimos) . '-' . max($maximos)
+                    . ' Luxes<br>Medición ' . $totalPeriodos;
+            } else {
+                $dato['datos']['nivel_iluminacion'] = $totalPeriodos > 0
+                    ? 'Sin mediciones inferiores al nivel requerido'
+                    : 'Sin mediciones';
+            }
+
             // respuesta
             $dato['areas_cumplimiento'] = $areas_cumplimiento;
             $dato['categorias_criticas'] = $categorias_criticas;
@@ -4804,81 +6352,6 @@ class reporteiluminacionController extends Controller
             return response()->json($dato);
         }
     }
-
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-
-    /*
-    public function reporteiluminaciondashboardgraficas(Request $request)
-    {
-        // dd($request->all());
-        try
-        {
-            $reporteiluminacion = reporteiluminacionModel::findOrFail($request->reporteiluminacion_id);
-
-
-            if ($request->grafica1)
-            {
-                // Codificar imagen recibida como tipo base64
-                $imagen_recibida = explode(',', $request->grafica1); //Archivo foto tipo base64
-                $imagen_nueva = base64_decode($imagen_recibida[1]);
-
-                // Ruta destino archivo
-                $destinoPath = 'reportes/proyecto/'.$reporteiluminacion->proyecto_id.'/'.$reporteiluminacion->agente_nombre.'/'.$reporteiluminacion->id.'/graficas/grafica_1.jpg'; // AREAS CRITICAS
-
-                // Guardar Foto
-                Storage::put($destinoPath, $imagen_nueva); // Guardar en storage
-                // file_put_contents(public_path('/imagen.jpg'), $imagen_nueva); // Guardar en public
-            }
-
-
-            if ($request->grafica_iluminacion)
-            {
-                // Codificar imagen recibida como tipo base64
-                $imagen_recibida = explode(',', $request->grafica_iluminacion); //Archivo foto tipo base64
-                $imagen_nueva = base64_decode($imagen_recibida[1]);
-
-                // Ruta destino archivo
-                $destinoPath = 'reportes/proyecto/'.$reporteiluminacion->proyecto_id.'/'.$reporteiluminacion->agente_nombre.'/'.$reporteiluminacion->id.'/graficas/grafica_2.jpg'; // ILUMINACION
-
-                // Guardar Foto
-                Storage::put($destinoPath, $imagen_nueva); // Guardar en storage
-                // file_put_contents(public_path('/imagen.jpg'), $imagen_nueva); // Guardar en public
-            }
-
-
-            if ($request->grafica_reflexion)
-            {
-                // Codificar imagen recibida como tipo base64
-                $imagen_recibida = explode(',', $request->grafica_reflexion); //Archivo foto tipo base64
-                $imagen_nueva = base64_decode($imagen_recibida[1]);
-
-                // Ruta destino archivo
-                $destinoPath = 'reportes/proyecto/'.$reporteiluminacion->proyecto_id.'/'.$reporteiluminacion->agente_nombre.'/'.$reporteiluminacion->id.'/graficas/grafica_3.jpg'; // REFLEXION
-
-                // Guardar Foto
-                Storage::put($destinoPath, $imagen_nueva); // Guardar en storage
-                // file_put_contents(public_path('/imagen.jpg'), $imagen_nueva); // Guardar en public
-            }
-
-
-            // Mensaje
-            $dato["msj"] = 'Imagen guardada correctamente';
-            return response()->json($dato);
-        }
-        catch(Exception $e)
-        {
-            $dato["msj"] = 'Error '.$e->getMessage();
-            return response()->json($dato);
-        }
-    }
-    */
-
 
     /**
      * Display the specified resource.
@@ -6165,7 +7638,7 @@ class reporteiluminacionController extends Controller
                         {
 
                             $punto = trim($punto);
-                            if ($punto == ' ---' || $punto == '---' || $punto == ' --- ' || $punto == '--- ' || $punto == 'No aplica' || $punto == 'NA' || $punto == 'N/A' || $punto == 'NO APLICA' || $punto == '') {
+                            if ($punto == '-' || $punto == '---' || $punto == '---' || $punto == ' --- ' || $punto == '--- ' || $punto == 'No aplica' || $punto == 'NA' || $punto == 'N/A' || $punto == 'NO APLICA' || $punto == '') {
 
                                 $subcadena = 0;
                             } else {
@@ -6191,12 +7664,28 @@ class reporteiluminacionController extends Controller
                         //Validamos las fechas en diferentes formatos
                         function validarFecha($date, $formatosValidos = ['Y-m-d', 'd-m-Y', 'Y/m/d', 'd/m/Y'], $formatoFinal = 'Y-m-d')
                         {
+                            if (empty($date)) {
+                                return null;
+                            }
+
+                            if (is_numeric($date)) {
+                                try {
+                                    return \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($date)->format($formatoFinal);
+                                } catch (\Throwable $e) {
+                                    return null;
+                                }
+                            }
+
+                            $date = trim((string) $date);
+
                             foreach ($formatosValidos as $formato) {
-                                $d = DateTime::createFromFormat($formato, $date);
+                                $d = DateTime::createFromFormat('!' . $formato, $date);
+
                                 if ($d && $d->format($formato) === $date) {
                                     return $d->format($formatoFinal);
                                 }
                             }
+
                             return null;
                         }
 
@@ -6289,7 +7778,8 @@ class reporteiluminacionController extends Controller
                                 'reporteiluminacionpuntos_ficha' => is_null($rowData['W']) ? null : $rowData['W'],
                                 'reporteiluminacionpuntos_nopoe' => is_null($rowData['I']) ? 1 : limpiarPOE($rowData['I']), 
                                 'reporteiluminacionpuntos_nopunto' => is_null($rowData['A']) ? null : intval($rowData['A']),
-                                'reporteiluminacionpuntos_fechaeval' => is_null($rowData['B']) ? null : validarFecha($rowData['B']),
+                                // 'reporteiluminacionpuntos_fechaeval' => is_null($rowData['B']) ? null : validarFecha($rowData['B']),
+                                'reporteiluminacionpuntos_fechaeval' => validarFecha($rowData['B'] ?? null),
                                 'reporteiluminacionpuntos_horario1' => is_null($rowData['C']) ? null : formatearHora($rowData['C']),
                                 'reporteiluminacionpuntos_horario2' => is_null($rowData['D']) ? null :  formatearHora($rowData['D']),
                                 'reporteiluminacionpuntos_horario3' => is_null($rowData['E']) ? null : formatearHora($rowData['E']),
