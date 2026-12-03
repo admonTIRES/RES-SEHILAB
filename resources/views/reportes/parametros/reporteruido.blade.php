@@ -1039,6 +1039,22 @@
 					</div>
 				</div>
 
+
+				<div>
+					<h4 class="card-title">
+						Agregar LMPE
+					</h4>
+					<div class="row">
+						<div class="col-12">
+							<ol class="breadcrumb d-flex justify-content-center" style="padding: 6px; margin: 10px 0px;">
+								<input type="number" class="form-control w-25 text-center" min="1" placeholder="Agregue el LMPE dB(A)" id="reporteruido_lmpe" name="reporteruido_lmpe">
+							</ol>
+						</div>
+					</div>
+				</div>
+
+
+
 				<div id="seccion_ruido_7_2">
 					<h4 class="card-title" id="7_2">
 						7.2.- Tabla de resultados de la determinación del NER
@@ -1061,7 +1077,6 @@
 									</span>
 									Importar
 								</button>
-								<input type="number" class="form-control w-25 text-center" min="1" placeholder="Agregue el LMPE dB(A)" id="reporteruido_lmpe" name="reporteruido_lmpe">
 							</ol>
 
 
@@ -3069,4 +3084,4 @@
 	var areas_poe = <?php echo json_encode($areas_poe); ?>;
 </script>
 {{-- <script src="/js_sitio/html2canvas.js"></script> --}}
-<script src="/js_sitio/reportes/reporteruido.js?v=9"></script>
+<script src="/js_sitio/reportes/reporteruido.js?v=10"></script>
