@@ -565,152 +565,273 @@ $('#botonguardar_reporte_matriz').on('click', async function (e) {
 
 
 
-$(document).on('click', '#btnExportarExcel', function (e) {
-    e.preventDefault();
+// $(document).on('click', '#btnExportarExcel', function (e) {
+//     e.preventDefault();
 
-    $.ajax({
-        url: '/verificarmeldraft/' + proyecto.id,
-        method: 'GET',
-        success: function (respuesta) {
-            if (respuesta.success) {
+//     $.ajax({
+//         url: '/verificarmeldraft/' + proyecto.id,
+//         method: 'GET',
+//         success: function (respuesta) {
+//             if (respuesta.success) {
+//                 Swal.fire({
+//                     title: "¿Desea generar la Matriz de Exposición Laboral?",
+//                     text: "Se exportará el archivo Excel con los datos actuales del proyecto.",
+//                     icon: "question",
+//                     showCancelButton: true,
+//                     confirmButtonColor: "#28a745",
+//                     cancelButtonColor: "#d33",
+//                     confirmButtonText: "Sí, descargar",
+//                     cancelButtonText: "Cancelar",
+//                     reverseButtons: true
+//                 }).then((result) => {
+//                     if (result.isConfirmed) {
+//                         $('#btnExportarExcel').prop('disabled', true);
+
+//                         Swal.fire({
+//                             title: "Generando reporte...",
+//                             text: "Espere un momento mientras se prepara el documento.",
+//                             icon: "info",
+//                             allowOutsideClick: false,
+//                             showConfirmButton: false,
+//                             didOpen: () => {
+//                                 Swal.showLoading();
+//                             }
+//                         });
+
+//                         let url = '/exportarMeldraft/' + proyecto.id;
+
+//                         $.ajax({
+//                             url: url,
+//                             method: 'GET',
+//                             xhrFields: {
+//                                 responseType: 'blob'
+//                             },
+//                             success: function (data, status, xhr) {
+//                                 const contentType = xhr.getResponseHeader('Content-Type') || '';
+
+//                                 // Si devuelve JSON (error), lo mostramos con SweetAlert
+//                                 if (contentType.includes('application/json') || contentType.includes('text/json')) {
+//                                     const reader = new FileReader();
+//                                     reader.onload = function () {
+//                                         try {
+//                                             const response = JSON.parse(reader.result);
+//                                             Swal.fire({
+//                                                 title: "Atención",
+//                                                 text: response.message || "No se puede generar el reporte.",
+//                                                 icon: "warning"
+//                                             });
+//                                         } catch (e) {
+//                                             Swal.fire({
+//                                                 title: "Error",
+//                                                 text: "Respuesta inválida del servidor.",
+//                                                 icon: "error"
+//                                             });
+//                                         }
+//                                         $('#btnExportarExcel').prop('disabled', false);
+//                                     };
+//                                     reader.readAsText(data);
+//                                     return;
+//                                 }
+
+//                                 const a = document.createElement('a');
+//                                 const urlDescarga = window.URL.createObjectURL(data);
+//                                 a.href = urlDescarga;
+//                                 a.download = `Matriz de Exposición Laboral.xlsx`;
+//                                 document.body.appendChild(a);
+//                                 a.click();
+//                                 a.remove();
+//                                 window.URL.revokeObjectURL(urlDescarga);
+
+//                                 Swal.fire({
+//                                     title: "Éxito",
+//                                     text: "El archivo 'Matriz de Exposición Laboral.xlsx' se descargó correctamente.",
+//                                     icon: "success",
+//                                     confirmButtonText: "Cerrar"
+//                                 });
+
+//                                 $('#btnExportarExcel').prop('disabled', false);
+//                             },
+//                             error: function (xhr) {
+//                                 const reader = new FileReader();
+//                                 reader.onload = function () {
+//                                     try {
+//                                         const response = JSON.parse(reader.result);
+//                                         Swal.fire({
+//                                             title: "Atención",
+//                                             text: response.message || "Error desconocido del servidor.",
+//                                             icon: "warning"
+//                                         });
+//                                     } catch (e) {
+//                                         Swal.fire({
+//                                             title: "Error",
+//                                             text: "No se pudo interpretar la respuesta del servidor.",
+//                                             icon: "error"
+//                                         });
+//                                     }
+//                                     $('#btnExportarExcel').prop('disabled', false);
+//                                 };
+
+//                                 if (xhr.response) {
+//                                     reader.readAsText(xhr.response);
+//                                 } else {
+//                                     Swal.fire({
+//                                         title: "Error",
+//                                         text: "No se recibió respuesta del servidor.",
+//                                         icon: "error"
+//                                     });
+//                                     $('#btnExportarExcel').prop('disabled', false);
+//                                 }
+//                             }
+//                         });
+//                     } else {
+//                         Swal.fire({
+//                             title: "Cancelado",
+//                             text: "No se generó el documento.",
+//                             icon: "info",
+//                             timer: 1000,
+//                             showConfirmButton: false
+//                         });
+//                     }
+//                 });
+//             }
+//         },
+//         error: function (xhr) {
+//             let mensaje = "No se pudo verificar la información.";
+
+//             try {
+//                 const response = JSON.parse(xhr.responseText);
+//                 if (response.message) {
+//                     mensaje = response.message;
+//                 }
+//             } catch (e) {}
+
+//             Swal.fire({
+//                 title: "Atención",
+//                 text: mensaje,
+//                 icon: "warning"
+//             });
+//         }
+//     });
+// });
+
+
+
+
+$(document)
+    .off('click.exportarMatriz', '#btnExportarExcel')
+    .on('click.exportarMatriz', '#btnExportarExcel', async function (e) {
+        e.preventDefault();
+
+        const $boton = $(this);
+
+        if ($boton.prop('disabled')) {
+            return;
+        }
+
+        const proyectoId = encodeURIComponent(proyecto.id);
+        const nombreArchivo = 'Matriz de Exposición Laboral.xlsx';
+        let mensajeError = 'No se pudo verificar la información.';
+
+        $boton.prop('disabled', true);
+
+        try {
+            const respuesta = await $.ajax({
+                url: '/verificarmeldraft/' + proyectoId,
+                method: 'GET',
+                dataType: 'json'
+            });
+
+            if (!respuesta.success) {
                 Swal.fire({
-                    title: "¿Desea generar la Matriz de Exposición Laboral?",
-                    text: "Se exportará el archivo Excel con los datos actuales del proyecto.",
-                    icon: "question",
-                    showCancelButton: true,
-                    confirmButtonColor: "#28a745",
-                    cancelButtonColor: "#d33",
-                    confirmButtonText: "Sí, descargar",
-                    cancelButtonText: "Cancelar",
-                    reverseButtons: true
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $('#btnExportarExcel').prop('disabled', true);
-
-                        Swal.fire({
-                            title: "Generando reporte...",
-                            text: "Espere un momento mientras se prepara el documento.",
-                            icon: "info",
-                            allowOutsideClick: false,
-                            showConfirmButton: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            }
-                        });
-
-                        let url = '/exportarMeldraft/' + proyecto.id;
-
-                        $.ajax({
-                            url: url,
-                            method: 'GET',
-                            xhrFields: {
-                                responseType: 'blob'
-                            },
-                            success: function (data, status, xhr) {
-                                const contentType = xhr.getResponseHeader('Content-Type') || '';
-
-                                // Si devuelve JSON (error), lo mostramos con SweetAlert
-                                if (contentType.includes('application/json') || contentType.includes('text/json')) {
-                                    const reader = new FileReader();
-                                    reader.onload = function () {
-                                        try {
-                                            const response = JSON.parse(reader.result);
-                                            Swal.fire({
-                                                title: "Atención",
-                                                text: response.message || "No se puede generar el reporte.",
-                                                icon: "warning"
-                                            });
-                                        } catch (e) {
-                                            Swal.fire({
-                                                title: "Error",
-                                                text: "Respuesta inválida del servidor.",
-                                                icon: "error"
-                                            });
-                                        }
-                                        $('#btnExportarExcel').prop('disabled', false);
-                                    };
-                                    reader.readAsText(data);
-                                    return;
-                                }
-
-                                // ✅ Si todo va bien: descargar archivo directamente
-                                const a = document.createElement('a');
-                                const urlDescarga = window.URL.createObjectURL(data);
-                                a.href = urlDescarga;
-                                a.download = `Matriz de Exposición Laboral.xlsx`;
-                                document.body.appendChild(a);
-                                a.click();
-                                a.remove();
-                                window.URL.revokeObjectURL(urlDescarga);
-
-                                Swal.fire({
-                                    title: "Éxito",
-                                    text: "El archivo 'Matriz de Exposición Laboral.xlsx' se descargó correctamente.",
-                                    icon: "success",
-                                    confirmButtonText: "Cerrar"
-                                });
-
-                                $('#btnExportarExcel').prop('disabled', false);
-                            },
-                            error: function (xhr) {
-                                const reader = new FileReader();
-                                reader.onload = function () {
-                                    try {
-                                        const response = JSON.parse(reader.result);
-                                        Swal.fire({
-                                            title: "Atención",
-                                            text: response.message || "Error desconocido del servidor.",
-                                            icon: "warning"
-                                        });
-                                    } catch (e) {
-                                        Swal.fire({
-                                            title: "Error",
-                                            text: "No se pudo interpretar la respuesta del servidor.",
-                                            icon: "error"
-                                        });
-                                    }
-                                    $('#btnExportarExcel').prop('disabled', false);
-                                };
-
-                                if (xhr.response) {
-                                    reader.readAsText(xhr.response);
-                                } else {
-                                    Swal.fire({
-                                        title: "Error",
-                                        text: "No se recibió respuesta del servidor.",
-                                        icon: "error"
-                                    });
-                                    $('#btnExportarExcel').prop('disabled', false);
-                                }
-                            }
-                        });
-                    } else {
-                        Swal.fire({
-                            title: "Cancelado",
-                            text: "No se generó el documento.",
-                            icon: "info",
-                            timer: 1000,
-                            showConfirmButton: false
-                        });
-                    }
+                    title: 'Atención',
+                    text: respuesta.message || 'No se puede generar el reporte.',
+                    icon: 'warning'
                 });
-            }
-        },
-        error: function (xhr) {
-            let mensaje = "No se pudo verificar la información.";
 
-            try {
-                const response = JSON.parse(xhr.responseText);
-                if (response.message) {
-                    mensaje = response.message;
-                }
-            } catch (e) {}
+                return;
+            }
+
+            const resultado = await Swal.fire({
+                title: '¿Desea generar la Matriz de Exposición Laboral?',
+                text: 'Se exportará el archivo Excel con los datos actuales del proyecto.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#28a745',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, descargar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true
+            });
+
+            if (!resultado.isConfirmed) {
+                Swal.fire({
+                    title: 'Cancelado',
+                    text: 'No se generó el documento.',
+                    icon: 'info',
+                    timer: 1000,
+                    showConfirmButton: false
+                });
+
+                return;
+            }
+
+            mensajeError = 'No se pudo generar el archivo Excel.';
 
             Swal.fire({
-                title: "Atención",
-                text: mensaje,
-                icon: "warning"
+                title: 'Generando reporte...',
+                text: 'Espere un momento mientras se prepara el documento.',
+                icon: 'info',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: () => Swal.showLoading()
             });
+
+            const respuestaExcel = await fetch('/exportarMeldraft/' + proyectoId, {
+                method: 'GET'
+            });
+
+            const contentType = (respuestaExcel.headers.get('Content-Type') || '').toLowerCase();
+
+            if (contentType.includes('/json') || contentType.includes('+json')) {
+                const errorReporte = await respuestaExcel.json();
+                throw new Error(errorReporte.message || mensajeError);
+            }
+
+            if (!respuestaExcel.ok || contentType.includes('text/html')) {
+                throw new Error(mensajeError);
+            }
+
+            const archivo = await respuestaExcel.blob();
+
+            if (archivo.size === 0) {
+                throw new Error('El servidor devolvió un archivo vacío.');
+            }
+
+            const urlDescarga = window.URL.createObjectURL(archivo);
+            const enlace = document.createElement('a');
+
+            enlace.href = urlDescarga;
+            enlace.download = nombreArchivo;
+            document.body.appendChild(enlace);
+            enlace.click();
+            enlace.remove();
+
+            setTimeout(() => window.URL.revokeObjectURL(urlDescarga), 1000);
+
+            Swal.fire({
+                title: 'Éxito',
+                text: `Se inició la descarga de "${nombreArchivo}".`,
+                icon: 'success',
+                confirmButtonText: 'Cerrar'
+            });
+        } catch (error) {
+            Swal.fire({
+                title: 'Atención',
+                text: error.responseJSON?.message || error.message || mensajeError,
+                icon: 'warning'
+            });
+        } finally {
+            $boton.prop('disabled', false);
         }
     });
-});
