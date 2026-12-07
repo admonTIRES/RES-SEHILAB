@@ -352,7 +352,7 @@
                                                                             <div class="col-6">
                                                                                 <div class="form-group">
                                                                                     <label> Dirección * </label>
-                                                                                    <input type="text" class="form-control" id="proyecto_direccion" name="proyecto_direccion" value="Carmen Cadena de Buendía No. 128, Col. Nueva Villahermosa." required>
+                                                                                    <input type="text" class="form-control" id="proyecto_direccion" name="proyecto_direccion" value="Prolongación de Avenida de los Ríos, N. 203, colonia Atasta de Serra, C.P. 86100, Villahermosa, Tabasco" required>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="col-12 mb-2 mt-1 d-flex align-items-center">
