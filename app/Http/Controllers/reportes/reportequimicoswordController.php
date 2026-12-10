@@ -2728,54 +2728,101 @@ class reportequimicoswordController extends Controller
                     $table->addCell($ancho_col_10, $celda3)->addTextRun($centrado3)->addText($value->geo, $texto3);
 
 
-                    foreach ($parametros as $key2 => $parametro)
-                    {
-                        $agentes = DB::select('SELECT
-                                                    TABLA.proyecto_id,
-                                                    TABLA.registro_id,
-                                                    TABLA.punto,
-                                                    TABLA.parametro,
-                                                    REPLACE(REPLACE(TABLA.concentracion, "<", "˂"), ">", "˃") AS concentracion,
-                                                    REPLACE(REPLACE(TABLA.limite, "<", "˂"), ">", "˃") AS limite
-                                                    -- TABLA.concentracion,
-                                                    -- TABLA.limite
-                                                FROM
-                                                    (
-                                                        SELECT
-                                                            reportequimicosevaluacion.proyecto_id,
-                                                            reportequimicosevaluacion.registro_id,
-                                                            reportequimicosevaluacion.reportequimicosevaluacion_punto AS punto,
-                                                            reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_parametro AS parametro,
-                                                            reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_concentracion AS concentracion,
-                                                            reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_valorlimite AS limite
-                                                        FROM
-                                                            reportequimicosevaluacionparametro
-                                                            LEFT JOIN reportequimicosevaluacion ON reportequimicosevaluacionparametro.reportequimicosevaluacion_id = reportequimicosevaluacion.id
-                                                        WHERE
-                                                            reportequimicosevaluacion.proyecto_id = '.$proyecto_id.' 
-                                                            AND reportequimicosevaluacion.registro_id = '.$reporteregistro_id.' 
-                                                            AND reportequimicosevaluacion.reportequimicosevaluacion_punto = '.$value->punto.' 
-                                                    ) AS TABLA                                                
-                                                WHERE
-                                                    TABLA.parametro = "'.$parametro->parametro.'"
-                                                    -- TABLA.parametro = "Ácido sulfhídrico"
-                                                    -- TABLA.parametro = "Metano"
-                                                    -- OR TABLA.parametro = "Etano"
-                                                    -- OR TABLA.parametro = "Propano"
-                                                    -- OR TABLA.parametro = "Butano"
-                                                    -- OR TABLA.parametro = "Pentano"
-                                                ORDER BY
-                                                    TABLA.parametro ASC
-                                                LIMIT 1');
+                    // foreach ($parametros as $key2 => $parametro)
+                    // {
+                    //     $agentes = DB::select('SELECT
+                    //                                 TABLA.proyecto_id,
+                    //                                 TABLA.registro_id,
+                    //                                 TABLA.punto,
+                    //                                 TABLA.parametro,
+                    //                                 REPLACE(REPLACE(TABLA.concentracion, "<", "˂"), ">", "˃") AS concentracion,
+                    //                                 REPLACE(REPLACE(TABLA.limite, "<", "˂"), ">", "˃") AS limite
+                    //                                 -- TABLA.concentracion,
+                    //                                 -- TABLA.limite
+                    //                             FROM
+                    //                                 (
+                    //                                     SELECT
+                    //                                         reportequimicosevaluacion.proyecto_id,
+                    //                                         reportequimicosevaluacion.registro_id,
+                    //                                         reportequimicosevaluacion.reportequimicosevaluacion_punto AS punto,
+                    //                                         reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_parametro AS parametro,
+                    //                                         reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_concentracion AS concentracion,
+                    //                                         reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_valorlimite AS limite
+                    //                                     FROM
+                    //                                         reportequimicosevaluacionparametro
+                    //                                         LEFT JOIN reportequimicosevaluacion ON reportequimicosevaluacionparametro.reportequimicosevaluacion_id = reportequimicosevaluacion.id
+                    //                                     WHERE
+                    //                                         reportequimicosevaluacion.proyecto_id = '.$proyecto_id.' 
+                    //                                         AND reportequimicosevaluacion.registro_id = '.$reporteregistro_id.' 
+                    //                                         AND reportequimicosevaluacion.reportequimicosevaluacion_punto = '.$value->punto.' 
+                    //                                 ) AS TABLA                                                
+                    //                             WHERE
+                    //                                 TABLA.parametro = "'.$parametro->parametro.'"
+                    //                                 -- TABLA.parametro = "Ácido sulfhídrico"
+                    //                                 -- TABLA.parametro = "Metano"
+                    //                                 -- OR TABLA.parametro = "Etano"
+                    //                                 -- OR TABLA.parametro = "Propano"
+                    //                                 -- OR TABLA.parametro = "Butano"
+                    //                                 -- OR TABLA.parametro = "Pentano"
+                    //                             ORDER BY
+                    //                                 TABLA.parametro ASC
+                    //                             LIMIT 1');
 
-                        if (count($agentes) > 0)
-                        {
-                            $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->limite, $texto3);
-                            $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->concentracion, $texto3);
-                        }
-                        else
-                        {
-                            $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText('', $texto3);
+                    //     if (count($agentes) > 0)
+                    //     {
+                    //         $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->limite, $texto3);
+                    //         $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->concentracion, $texto3);
+                    //     }
+                    //     else
+                    //     {
+                    //         $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText('', $texto3);
+                    //         $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText('', $texto3);
+                    //     }
+                    // }
+
+
+                    foreach ($parametros as $key2 => $parametro) {
+                        $agentes = DB::select(
+                            'SELECT
+                                TABLA.proyecto_id,
+                                TABLA.registro_id,
+                                TABLA.punto,
+                                TABLA.parametro,
+                                REPLACE(REPLACE(TABLA.concentracion, "<", "˂"), ">", "˃") AS concentracion,
+                                REPLACE(REPLACE(TABLA.limite, "<", "˂"), ">", "˃") AS limite
+                            FROM
+                                (
+                                    SELECT
+                                        reportequimicosevaluacion.proyecto_id,
+                                        reportequimicosevaluacion.registro_id,
+                                        reportequimicosevaluacion.reportequimicosevaluacion_punto AS punto,
+                                        reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_parametro AS parametro,
+                                        reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_concentracion AS concentracion,
+                                        reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_valorlimite AS limite
+                                    FROM
+                                        reportequimicosevaluacionparametro
+                                        LEFT JOIN reportequimicosevaluacion 
+                                            ON reportequimicosevaluacionparametro.reportequimicosevaluacion_id = reportequimicosevaluacion.id
+                                    WHERE
+                                        reportequimicosevaluacion.proyecto_id = ?
+                                        AND reportequimicosevaluacion.registro_id = ?
+                                        AND reportequimicosevaluacion.reportequimicosevaluacion_punto = ?
+                                ) AS TABLA
+                            WHERE
+                                TABLA.parametro = ?
+                            ORDER BY
+                                TABLA.parametro ASC',
+                            [
+                                $proyecto_id,
+                                $reporteregistro_id,
+                                (string) $value->punto,
+                                $parametro->parametro
+                            ]
+                        );
+
+                        if (count($agentes) > 0) {
+                            $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->concentracion . ' / ' . $agentes[0]->limite, $texto3);
+                        } else {
                             $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText('', $texto3);
                         }
                     }
@@ -2914,52 +2961,98 @@ class reportequimicoswordController extends Controller
                     $table->addCell($ancho_col_8, $celda3)->addTextRun($centrado3)->addText($value->categoria, $texto3);
 
 
-                    foreach ($parametros as $key2 => $parametro)
-                    {
-                        $agentes = DB::select('SELECT
-                                                    TABLA.proyecto_id,
-                                                    TABLA.registro_id,
-                                                    TABLA.punto,
-                                                    TABLA.parametro,
-                                                    REPLACE(REPLACE(TABLA.concentracion, "<", "˂"), ">", "˃") AS concentracion,
-                                                    REPLACE(REPLACE(TABLA.limite, "<", "˂"), ">", "˃") AS limite
-                                                    -- TABLA.concentracion,
-                                                    -- TABLA.limite
-                                                FROM
-                                                    (
-                                                        SELECT
-                                                            reportequimicosevaluacion.proyecto_id,
-                                                            reportequimicosevaluacion.registro_id,
-                                                            reportequimicosevaluacion.reportequimicosevaluacion_punto AS punto,
-                                                            reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_parametro AS parametro,
-                                                            reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_concentracion AS concentracion,
-                                                            reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_valorlimite AS limite
-                                                        FROM
-                                                            reportequimicosevaluacionparametro
-                                                            LEFT JOIN reportequimicosevaluacion ON reportequimicosevaluacionparametro.reportequimicosevaluacion_id = reportequimicosevaluacion.id
-                                                        WHERE
-                                                            reportequimicosevaluacion.proyecto_id = '.$proyecto_id.' 
-                                                            AND reportequimicosevaluacion.registro_id = '.$reporteregistro_id.' 
-                                                            AND reportequimicosevaluacion.reportequimicosevaluacion_punto = '.$value->punto.' 
-                                                    ) AS TABLA
-                                                WHERE
-                                                    TABLA.parametro = "'.$parametro->parametro.'"
-                                                    -- TABLA.parametro = "Ácido sulfhídrico"
-                                                    -- TABLA.parametro = "Metano"
-                                                    -- OR TABLA.parametro = "Etano"
-                                                    -- OR TABLA.parametro = "Propano"
-                                                    -- OR TABLA.parametro = "Butano"
-                                                    -- OR TABLA.parametro = "Pentano"
-                                                ORDER BY
-                                                        TABLA.parametro ASC');
+                    // foreach ($parametros as $key2 => $parametro)
+                    // {
+                    //     $agentes = DB::select('SELECT
+                    //                                 TABLA.proyecto_id,
+                    //                                 TABLA.registro_id,
+                    //                                 TABLA.punto,
+                    //                                 TABLA.parametro,
+                    //                                 REPLACE(REPLACE(TABLA.concentracion, "<", "˂"), ">", "˃") AS concentracion,
+                    //                                 REPLACE(REPLACE(TABLA.limite, "<", "˂"), ">", "˃") AS limite
+                    //                                 -- TABLA.concentracion,
+                    //                                 -- TABLA.limite
+                    //                             FROM
+                    //                                 (
+                    //                                     SELECT
+                    //                                         reportequimicosevaluacion.proyecto_id,
+                    //                                         reportequimicosevaluacion.registro_id,
+                    //                                         reportequimicosevaluacion.reportequimicosevaluacion_punto AS punto,
+                    //                                         reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_parametro AS parametro,
+                    //                                         reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_concentracion AS concentracion,
+                    //                                         reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_valorlimite AS limite
+                    //                                     FROM
+                    //                                         reportequimicosevaluacionparametro
+                    //                                         LEFT JOIN reportequimicosevaluacion ON reportequimicosevaluacionparametro.reportequimicosevaluacion_id = reportequimicosevaluacion.id
+                    //                                     WHERE
+                    //                                         reportequimicosevaluacion.proyecto_id = '.$proyecto_id.' 
+                    //                                         AND reportequimicosevaluacion.registro_id = '.$reporteregistro_id.' 
+                    //                                         AND reportequimicosevaluacion.reportequimicosevaluacion_punto = '.$value->punto.' 
+                    //                                 ) AS TABLA
+                    //                             WHERE
+                    //                                 TABLA.parametro = "'.$parametro->parametro.'"
+                    //                                 -- TABLA.parametro = "Ácido sulfhídrico"
+                    //                                 -- TABLA.parametro = "Metano"
+                    //                                 -- OR TABLA.parametro = "Etano"
+                    //                                 -- OR TABLA.parametro = "Propano"
+                    //                                 -- OR TABLA.parametro = "Butano"
+                    //                                 -- OR TABLA.parametro = "Pentano"
+                    //                             ORDER BY
+                    //                                     TABLA.parametro ASC');
 
 
-                        if (count($agentes) > 0)
-                        {
-                            $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->concentracion.' / '.$agentes[0]->limite, $texto3);
-                        }
-                        else
-                        {
+                    //     if (count($agentes) > 0)
+                    //     {
+                    //         $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->concentracion.' / '.$agentes[0]->limite, $texto3);
+                    //     }
+                    //     else
+                    //     {
+                    //         $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText('', $texto3);
+                    //     }
+                    // }
+
+                    foreach ($parametros as $key2 => $parametro) {
+                        $agentes = DB::select(
+                            'SELECT
+                                TABLA.proyecto_id,
+                                TABLA.registro_id,
+                                TABLA.punto,
+                                TABLA.parametro,
+                                REPLACE(REPLACE(TABLA.concentracion, "<", "˂"), ">", "˃") AS concentracion,
+                                REPLACE(REPLACE(TABLA.limite, "<", "˂"), ">", "˃") AS limite
+                            FROM
+                                (
+                                    SELECT
+                                        reportequimicosevaluacion.proyecto_id,
+                                        reportequimicosevaluacion.registro_id,
+                                        reportequimicosevaluacion.reportequimicosevaluacion_punto AS punto,
+                                        reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_parametro AS parametro,
+                                        reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_concentracion AS concentracion,
+                                        reportequimicosevaluacionparametro.reportequimicosevaluacionparametro_valorlimite AS limite
+                                    FROM
+                                        reportequimicosevaluacionparametro
+                                        LEFT JOIN reportequimicosevaluacion 
+                                            ON reportequimicosevaluacionparametro.reportequimicosevaluacion_id = reportequimicosevaluacion.id
+                                    WHERE
+                                        reportequimicosevaluacion.proyecto_id = ?
+                                        AND reportequimicosevaluacion.registro_id = ?
+                                        AND reportequimicosevaluacion.reportequimicosevaluacion_punto = ?
+                                ) AS TABLA
+                            WHERE
+                                TABLA.parametro = ?
+                            ORDER BY
+                                TABLA.parametro ASC',
+                            [
+                                $proyecto_id,
+                                $reporteregistro_id,
+                                (string) $value->punto,
+                                $parametro->parametro
+                            ]
+                        );
+
+                        if (count($agentes) > 0) {
+                            $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText($agentes[0]->concentracion . ' / ' . $agentes[0]->limite, $texto3);
+                        } else {
                             $table->addCell(NULL, $celda3)->addTextRun($centrado3)->addText('', $texto3);
                         }
                     }
