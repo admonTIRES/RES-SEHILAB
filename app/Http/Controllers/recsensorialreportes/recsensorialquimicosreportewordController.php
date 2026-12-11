@@ -2325,29 +2325,58 @@ class recsensorialquimicosreportewordController extends Controller
                     // Verificar si hay hojas de seguridad y añadirlas al ZIP
                     if (count($anexos) != 0) {
                         foreach ($anexos as $key => $val) {
+                            // if ($val->hojas_seguridad == 1) {
+                            //     // Consulta para obtener hojas de seguridad
+                            //     $hojas = DB::select('SELECT DISTINCT
+                            //                             hoja.catsustancia_nombre,
+                            //                             hoja.catsustancia_hojaseguridadpdf
+                            //                         FROM recsensorialquimicosinventario inventario
+                            //                         INNER JOIN catsustancia hoja 
+                            //                             ON hoja.id = inventario.catsustancia_id
+                            //                         WHERE inventario.recsensorial_id = ?
+                            //                         ORDER BY hoja.catsustancia_nombre', [$recsensorial_id]);
+
+                            //     foreach ($hojas as $key => $hoja) {
+                            //         $archivo = storage_path('app/' . $hoja->catsustancia_hojaseguridadpdf);
+
+                            //         if (file_exists($archivo) && is_file($archivo)) {
+                            //             $nombrePersonalizado = 'Anexo ' . $val->recsensorialanexo_orden . ' HDS - ' . $hoja->catsustancia_nombre . '.pdf';
+                            //             $zip->addFile($archivo, $nombrePersonalizado);
+                            //         }
+                            //     }
+                            // }
+
                             if ($val->hojas_seguridad == 1) {
-                                // Consulta para obtener hojas de seguridad
-                                $hojas = DB::select('SELECT hoja.catsustancia_nombre,
-                                                            hoja.catsustancia_hojaseguridadpdf
-                                                    FROM recsensorialquimicosinventario inventario
-                                                    LEFT JOIN catHojasSeguridad_SustanciasQuimicas relacion ON relacion.HOJA_SEGURIDAD_ID = inventario.catsustancia_id
-                                                    LEFT JOIN catsustancia hoja ON hoja.id = relacion.HOJA_SEGURIDAD_ID
-                                                    LEFT JOIN catsustancias_quimicas sus ON sus.ID_SUSTANCIA_QUIMICA = relacion.SUSTANCIA_QUIMICA_ID
-                                                    LEFT JOIN catestadofisicosustancia estado ON estado.id = relacion.ESTADO_FISICO
-                                                    LEFT JOIN catvolatilidad volatilidad ON volatilidad.id = relacion.VOLATILIDAD
-                                                    WHERE inventario.recsensorial_id = ?
-                                                    GROUP BY hoja.catsustancia_nombre, hoja.catsustancia_hojaseguridadpdf
-                                                    ORDER BY hoja.catsustancia_nombre', [$recsensorial_id]);
+
+                                $hojas = DB::select('SELECT DISTINCT
+                                    hoja.catsustancia_nombre,
+                                    hoja.catsustancia_hojaseguridadpdf
+                                            FROM recsensorialquimicosinventario inventario
+                                            INNER JOIN catsustancia hoja 
+                                                ON hoja.id = inventario.catsustancia_id
+                                            WHERE inventario.recsensorial_id = ?
+                                            ORDER BY hoja.catsustancia_nombre', [$recsensorial_id]);
 
                                 foreach ($hojas as $key => $hoja) {
+
                                     $archivo = storage_path('app/' . $hoja->catsustancia_hojaseguridadpdf);
 
                                     if (file_exists($archivo) && is_file($archivo)) {
-                                        $nombrePersonalizado = 'Anexo ' . $val->recsensorialanexo_orden . ' HDS - ' . $hoja->catsustancia_nombre . '.pdf';
+
+                                        $nombreSustancia = str_replace(
+                                            ['<', '>', ':', '"', '/', '\\', '|', '?', '*'],
+                                            ['˂', '˃', '-', "'", '-', '-', '-', '-', '-'],
+                                            $hoja->catsustancia_nombre
+                                        );
+
+                                        $nombreSustancia = rtrim(trim($nombreSustancia), '. ');
+
+                                        $nombrePersonalizado = 'Anexo ' .$val->recsensorialanexo_orden .' HDS - ' .$nombreSustancia .'.pdf';
+
                                         $zip->addFile($archivo, $nombrePersonalizado);
                                     }
                                 }
-                            } else {
+                            }else {
                                 // Consulta para añadir otros anexos al ZIP
                                 $adicionales = DB::select('SELECT contrato.NOMBRE_ANEXO, IFNULL(anexo.ruta_anexo, acre.acreditacion_SoportePDF) AS RUTA, anexo.recsensorialanexo_orden 
                                                             FROM recsensorialanexo anexo

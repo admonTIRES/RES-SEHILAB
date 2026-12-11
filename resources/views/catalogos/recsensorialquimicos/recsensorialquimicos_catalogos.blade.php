@@ -546,7 +546,7 @@
 				</div> <!-- FINAL BODY -->
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
-					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador','Coordinador','Capturista']))
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_finalizar_hojaseguridad" style="display: none;">
 						Finalizar <i class="fa fa-check-square"></i>
 					</button>
@@ -1052,7 +1052,7 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
-					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador','Coordinador','Capturista']))
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_catSustanciaQuimica">
 						Guardar <i class="fa fa-save"></i>
 					</button>
@@ -1191,9 +1191,11 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_catSustanciaQuimicaEntidad">
 						Guardar <i class="fa fa-save"></i>
 					</button>
+					@endif
 				</div>
 			</form>
 		</div>
@@ -1227,7 +1229,7 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
-					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador','Coordinador','Capturista']))
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_metodo">
 						Guardar <i class="fa fa-save"></i>
 					</button>
@@ -1354,9 +1356,11 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_beiSustancias">
 						Guardar <i class="fa fa-save"></i>
 					</button>
+					@endif
 				</div>
 			</form>
 		</div>
@@ -1397,7 +1401,7 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
-					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador','Coordinador','Capturista']))
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_catUnidadMedida">
 						Guardar <i class="fa fa-save"></i>
 					</button>
@@ -1451,7 +1455,7 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
-					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador','Coordinador','Capturista']))
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_catConnotacion">
 						Guardar <i class="fa fa-save"></i>
 					</button>
@@ -1495,7 +1499,7 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
-					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador','Coordinador','Capturista']))
+					@if(auth()->user()->hasRoles(['Superusuario', 'Administrador']))
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_catEntidades">
 						Guardar <i class="fa fa-save"></i>
 					</button>
@@ -1586,6 +1590,7 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
+					
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_conclusion">
 						Guardar <i class="fa fa-save"></i>
 					</button>
