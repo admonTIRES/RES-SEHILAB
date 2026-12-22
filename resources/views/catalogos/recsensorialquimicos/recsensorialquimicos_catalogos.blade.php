@@ -93,7 +93,7 @@
 										</a>
 									</td>
 								</tr>
-								<tr id="tr_4" class="" style="display: none;">
+								<tr id="tr_4" class="" >
 									<td>Vía ingreso al organismo</td>
 									<td>
 										<a href="#" onclick="mostrar_catalogo(4);">
@@ -1590,7 +1590,7 @@
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cerrar</button>
-					
+
 					<button type="submit" class="btn btn-danger waves-effect waves-light" id="boton_guardar_conclusion">
 						Guardar <i class="fa fa-save"></i>
 					</button>
